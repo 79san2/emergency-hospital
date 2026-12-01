@@ -909,41 +909,53 @@
   },
   "seoulSupportContacts": [
     {
-      "districts": [
-        "은평구",
-        "종로구",
-        "성북구",
-        "강북구",
-        "도봉구",
-        "노원구",
-        "중랑구"
-      ],
+      "districts": [],
+      "phone": "02-2135-3625",
+      "role": "개인별지원팀장(통합돌봄 총괄)",
+      "sourceUrl": "https://www.koddi.or.kr/intro/organize.jsp?schOrgDepth=D0914",
+      "checkedDate": "2026-12-01"
+    },
+    {
+      "districts": [],
+      "phone": "02-2135-3628",
+      "role": "최중증 발달장애인 통합돌봄서비스 담당",
+      "sourceUrl": "https://www.koddi.or.kr/intro/organize.jsp?schOrgDepth=D0914",
+      "checkedDate": "2026-12-01"
+    },
+    {
+      "districts": [],
+      "phone": "02-2135-3629",
+      "role": "최중증 발달장애인 통합돌봄서비스 담당",
+      "sourceUrl": "https://www.koddi.or.kr/intro/organize.jsp?schOrgDepth=D0914",
+      "checkedDate": "2026-12-01"
+    },
+    {
+      "districts": [],
       "phone": "02-2135-3626",
-      "role": "서울지역발달장애인지원센터 최중증 통합돌봄 담당"
+      "role": "최중증 발달장애인 통합돌봄서비스 담당",
+      "sourceUrl": "https://www.koddi.or.kr/intro/organize.jsp?schOrgDepth=D0914",
+      "checkedDate": "2026-12-01"
     },
     {
-      "districts": [
-        "구로구",
-        "양천구",
-        "영등포구",
-        "금천구",
-        "강서구",
-        "마포구"
-      ],
-      "phone": "070-5089-3695",
-      "role": "서울지역발달장애인지원센터 최중증 통합돌봄 담당"
+      "districts": [],
+      "phone": "070-5089-3696",
+      "role": "최중증 발달장애인 통합돌봄서비스 담당",
+      "sourceUrl": "https://www.koddi.or.kr/intro/organize.jsp?schOrgDepth=D0914",
+      "checkedDate": "2026-12-01"
     },
     {
-      "districts": [
-        "관악구",
-        "동작구",
-        "용산구",
-        "서초구",
-        "중구",
-        "서대문구"
-      ],
-      "phone": "070-5089-4259",
-      "role": "서울지역발달장애인지원센터 최중증 통합돌봄 담당"
+      "districts": [],
+      "phone": "070-5089-3799",
+      "role": "최중증 발달장애인 통합돌봄서비스 담당",
+      "sourceUrl": "https://www.koddi.or.kr/intro/organize.jsp?schOrgDepth=D0914",
+      "checkedDate": "2026-12-01"
+    },
+    {
+      "districts": [],
+      "phone": "02-2135-3631",
+      "role": "최중증 발달장애인 통합돌봄서비스 담당",
+      "sourceUrl": "https://www.koddi.or.kr/intro/organize.jsp?schOrgDepth=D0914",
+      "checkedDate": "2026-12-01"
     }
   ],
   "latestProviderDirectory": {
