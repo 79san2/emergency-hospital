@@ -98,7 +98,7 @@ const hs=[
 ];
 const situationHospitals={
  fracture:['이대서울병원','서울부민병원','이대목동병원','여의도성모병원','강남성심병원','성애병원'],
- cut:['이대서울병원','이대목동병원','한강성심병원','여의도성모병원','강남성심병원','성애병원'],
+ cut:['한강수병원','이대서울병원','이대목동병원','한강성심병원','여의도성모병원','강남성심병원','성애병원'],
  choke:['이대서울병원','이대목동병원','여의도성모병원','강남성심병원','성애병원'],
  fever:['이대서울병원','이대목동병원','여의도성모병원','강남성심병원','성애병원','서울부민병원'],
  head:['이대서울병원','이대목동병원','여의도성모병원','강남성심병원','성애병원'],
@@ -125,12 +125,13 @@ function hospitalCard(hospital) {
   const phoneLinks = sharedNumber
     ? telephone('대표·응급실 안내', hospital.rep, true)
     : (hospital.er ? telephone('응급실 직통', hospital.er, true) : '') + telephone('대표번호', hospital.rep, !hospital.er);
+  const specialtyNote = hospital.n === '한강수병원' ? '<div class="muted hospital-note">공식 안내: 365일 응급실 운영 · 화상·외상·상처봉합. 대표번호 1800-7119로 문의 (2026-12-01 확인).</div>' : '';
   const numberNote = hospital.er ? '' :
     '<div class="muted hospital-note">직통번호 미확인 · 대표번호로 문의</div>';
   const mapQuery = hospital.n.replace(/ 응급의료센터$/, '') + ' ' + hospital.a;
   return '<article class="card"><b>' + hospital.n + '</b> <button type="button" class="fav-toggle" data-favorite="'+hospital.n+'" aria-pressed="'+favorites.has(hospital.n)+'">'+(favorites.has(hospital.n)?'★':'☆')+' 즐겨찾기</button><div class="muted">' +
     hospital.d + ' · ' + hospital.a + '</div><div class="actions">' + phoneLinks +
-    '</div>' + numberNote + '<div class="actions">' +
+    '</div>' + numberNote + specialtyNote + '<div class="actions">' +
     '<a href="https://map.naver.com/p/search/' + encodeURIComponent(mapQuery) +
     '" target="_blank" rel="noopener" aria-label="길찾기 (네이버 지도)">길찾기</a>' +
     '<a href="' + hospital.source + '" target="_blank" rel="noopener">병원 안내 출처</a></div></article>';
