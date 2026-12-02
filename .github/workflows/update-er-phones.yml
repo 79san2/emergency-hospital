@@ -18,8 +18,6 @@ jobs:
           python-version: '3.12'
       - name: Verify explicit direct numbers on official hospital pages
         run: python scripts/update_er_phones.py
-      - name: Record successful check execution
-        run: python -c "import json,datetime; open('er-check-status.json','w').write(json.dumps({'lastRun':datetime.datetime.now(datetime.timezone.utc).isoformat()}))"
       - name: Publish verified additions
         run: |
           git add index.html er-check-status.json
