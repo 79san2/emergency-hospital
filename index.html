@@ -207,7 +207,7 @@ async function syncDirectNumbers() {
 }
 
 render();
-fetch('./er-check-status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{const date=new Date(d.lastRun);if(!Number.isFinite(date.getTime()))throw Error();document.getElementById('er-check-status').textContent='최근 자동 점검 실행일: '+date.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});}).catch(()=>{document.getElementById('er-check-status').textContent='최근 자동 점검 실행일: 기록 미확인';});
+fetch('./er-check-status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{const date=new Date(d.lastRun);if(!Number.isFinite(date.getTime()))throw Error();document.getElementById('er-check-status').textContent='최근 자동 점검 실행일: '+date.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})+(Number.isInteger(d.attempted)&&Number.isInteger(d.added)&&Number.isInteger(d.unconfirmed)?' · 점검 대상 '+d.attempted+'곳 · 신규 확보 '+d.added+'건 · 미확인 '+d.unconfirmed+'건':'');}).catch(()=>{document.getElementById('er-check-status').textContent='최근 자동 점검 실행일: 기록 미확인';});
 syncDirectNumbers();
 if ('serviceWorker' in navigator) {
   addEventListener('load', () => {
