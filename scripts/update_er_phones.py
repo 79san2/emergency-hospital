@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Conservative monthly check for explicitly labeled emergency-room direct numbers."""
 import html
+import json
+import datetime
 import pathlib
 import re
 import urllib.request
@@ -59,18 +61,23 @@ def lookup(url, name, representative):
 def main():
     original = INDEX.read_text(encoding="utf-8")
     updated = original
+    attempted = 0
+    added = 0
     for row in ROW.finditer(original):
         name, number = row.group("name"), row.group("er")
         if name not in ALLOWED or number:
             continue
+        attempted += 1
         found = lookup(row.group("source"), name, row.group("rep"))
         if not found:
             print(f"{name}: no unambiguous official direct number; unchanged")
             continue
+        added += 1
         old = row.group(0)
         new = old.replace("er:''", "er:'" + found + "'", 1)
         updated = updated.replace(old, new, 1)
         print(f"{name}: verified direct number added: {found}")
+    (ROOT / "er-check-status.json").write_text(json.dumps({"lastRun": datetime.datetime.now(datetime.timezone.utc).isoformat(), "attempted": attempted, "added": added, "unconfirmed": attempted-added}, ensure_ascii=False), encoding="utf-8")
     if updated != original:
         INDEX.write_text(updated, encoding="utf-8")
     else:
