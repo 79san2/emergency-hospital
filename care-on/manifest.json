@@ -1,17 +1,17 @@
 {
-  "id": "./",
+  "id": "/emergency-hospital/care-on/",
   "name": "통합돌봄 ON",
   "short_name": "통합돌봄 ON",
   "lang": "ko",
-  "start_url": "./",
-  "scope": "../",
+  "start_url": "/emergency-hospital/care-on/",
+  "scope": "/emergency-hospital/",
   "display": "standalone",
   "background_color": "#f3f6f5",
   "theme_color": "#123d38",
   "icons": [
     {
       "src": "icon.svg",
-      "sizes": "512x512 any",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     }
