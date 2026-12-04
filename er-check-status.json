@@ -1,0 +1,109 @@
+{
+  "lastRun": "2026-12-04T21:06:41.864466+00:00",
+  "attempted": 14,
+  "added": 0,
+  "unconfirmed": 14,
+  "total": 16,
+  "matched": 0,
+  "difference_review": 0,
+  "candidate_review": 0,
+  "manual_review": 2,
+  "details": [
+    {
+      "name": "이대서울병원 응급의료센터",
+      "registered": "02-6986-5119",
+      "source": "https://seoul.eumc.ac.kr/m/guide/infoTel.do",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "서울부민병원",
+      "registered": "02-2620-0119",
+      "source": "https://bumin.co.kr/m_seoul/conts/vet/06/01.do",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "미즈메디병원",
+      "registered": "02-2007-1118",
+      "source": "https://www.mizmedi.com/",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "우리들병원",
+      "registered": "02-2660-7057",
+      "source": "https://seoul.wooridul.co.kr/",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "이대목동병원 응급의료센터",
+      "registered": "02-2650-5119",
+      "source": "https://mokdong.eumc.ac.kr/medical/dept/deptIntro.do?dept_cd=EM&grp_yn=N",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "홍익병원",
+      "registered": "02-2600-0777",
+      "source": "https://pf.kakao.com/_lTFxoxb/posts",
+      "status": "manual_review"
+    },
+    {
+      "name": "서울특별시 서남병원",
+      "registered": "02-6300-9119",
+      "source": "https://www.seoulsnh.or.kr/comm/webzine/data/%EC%84%9C%EB%82%A8%EA%B3%B5%EA%B0%90%2051%ED%98%B8-1.pdf",
+      "status": "manual_review"
+    },
+    {
+      "name": "한림대학교 한강성심병원",
+      "registered": "02-2639-5555",
+      "source": "https://hangang.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm310",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "한강수병원",
+      "registered": "",
+      "source": "https://hangangsoo.co.kr/sub/sub5.php?view=mobile",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "성애병원",
+      "registered": "02-840-7115",
+      "source": "https://www.sungae.co.kr/guide/phone.do",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "가톨릭대학교 여의도성모병원",
+      "registered": "02-3779-1199",
+      "source": "https://www.cmcsungmo.or.kr/hospitalguide.emergency.sp",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "한림대학교 강남성심병원",
+      "registered": "02-829-5119",
+      "source": "https://kangnam.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm310",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "명지성모병원",
+      "registered": "02-829-7800",
+      "source": "https://www.myongji-sm.co.kr/index.php/html/120",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "대림성모병원",
+      "registered": "02-829-9129",
+      "source": "https://drh.co.kr/ko/page/outpatient",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "씨엠병원",
+      "registered": "",
+      "source": "https://www.cm-hospital.co.kr/",
+      "status": "unconfirmed"
+    },
+    {
+      "name": "영등포병원",
+      "registered": "02-2632-0013",
+      "source": "https://www.ydphospital.com/",
+      "status": "unconfirmed"
+    }
+  ]
+}
