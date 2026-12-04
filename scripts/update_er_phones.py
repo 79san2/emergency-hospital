@@ -16,7 +16,7 @@ ROW = re.compile(r"\{d:'[^']+',n:'(?P<name>[^']+)',a:'[^']+',rep:'(?P<rep>[^']+)
 # Explicit hospital-owned pages only; third-party sources are excluded.
 ALLOWED = {
     "서울특별시 서남병원": {"www.seoulnamhospital.or.kr"},
-    "한강수병원": {"www.hangangsoo.co.kr"},
+    "한강수병원": {"www.hangangsoo.co.kr", "hangangsoo.co.kr"},
     "명지성모병원": {"www.myongji-sm.co.kr"},
     "대림성모병원": {"www.drh.co.kr"},
 }
@@ -32,7 +32,7 @@ AUDIT_HOSTS = {
     "한림대학교 한강성심병원": {"hangang.hallym.or.kr"},
     "한강수병원": {"www.hangangsoo.co.kr", "hangangsoo.co.kr"},
     "성애병원": {"www.sungae.co.kr", "sungae.co.kr"},
-    "가톨릭대학교 여의도성모병원": {"www.cmcseoul.or.kr", "cmcseoul.or.kr"},
+    "가톨릭대학교 여의도성모병원": {"www.cmcsungmo.or.kr", "cmcsungmo.or.kr"},
     "한림대학교 강남성심병원": {"kangnam.hallym.or.kr"},
     "명지성모병원": {"www.myongji-sm.co.kr", "myongji-sm.co.kr"},
     "대림성모병원": {"drh.co.kr", "www.drh.co.kr"},
@@ -57,6 +57,8 @@ def lookup(url, name, representative):
         with urllib.request.urlopen(request, timeout=20) as response:
             if (urlparse(response.geturl()).hostname or "").lower() not in AUDIT_HOSTS.get(name, set()):
                 return None
+            if response.headers.get_content_type() not in ("text/html", "application/xhtml+xml"):
+                return None
             raw = response.read(1500000)
             charset = response.headers.get_content_charset() or "utf-8"
             page = raw.decode(charset, errors="replace")
@@ -66,6 +68,9 @@ def lookup(url, name, representative):
     # Preserve tag boundaries as spaces to avoid joining unrelated table cells.
     plain = html.unescape(re.sub(r"<[^>]*>", " ", re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", page)))
     plain = re.sub(r"\s+", " ", plain)
+    return extract_number(plain, representative)
+
+def extract_number(plain, representative):
     matches = set()
     for label in LABEL.finditer(plain):
         # Only numbers immediately after an explicit direct-contact label.
@@ -75,6 +80,10 @@ def lookup(url, name, representative):
             candidate = normalize(hit.group())
             if candidate and re.sub(r"\D", "", candidate) != re.sub(r"\D", "", representative):
                 matches.add(candidate)
+    for hit in re.finditer(r"문의\s*전화\s*[:：]?\s*(?P<number>02[-.\s]?\d{3,4}[-.\s]?\d{4})\s*\(\s*응급실\s*간호\s*\)", plain):
+        candidate = normalize(hit.group("number"))
+        if candidate and re.sub(r"\D", "", candidate) != re.sub(r"\D", "", representative):
+            matches.add(candidate)
     return next(iter(matches)) if len(matches) == 1 else None
 
 def main():
