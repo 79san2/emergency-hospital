@@ -88,7 +88,7 @@ const hs=[
 {d:'양천구',n:'서울특별시 서남병원',a:'서울 양천구 신정이펜1로 20',rep:'1566-6688',er:'02-6300-9119',source:'https://www.seoulsnh.or.kr/comm/webzine/data/%EC%84%9C%EB%82%A8%EA%B3%B5%EA%B0%90%2051%ED%98%B8-1.pdf'},
 {d:'영등포구',n:'한림대학교 한강성심병원',a:'서울 영등포구 버드나루로7길 12',rep:'02-2639-5114',er:'02-2639-5555',source:'https://hangang.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm310'},
 {d:'영등포구',n:'한강수병원',a:'서울 영등포구 영등포로 83',rep:'1800-7119',er:'',source:'https://hangangsoo.co.kr/sub/sub5.php?view=mobile'},
-{d:'영등포구',n:'성애병원',a:'서울 영등포구 여의대방로53길 22',rep:'1811-8114',er:'02-840-7115',source:'https://www.sungae.co.kr/guide/phone.do'},
+{d:'영등포구',n:'성애병원',a:'서울 영등포구 여의대방로53길 22',rep:'1811-8114',er:'02-840-7115',source:'https://www.sungae.co.kr/deptclinic/centerIntro.do?deptID=SC1621'},
 {d:'영등포구',n:'가톨릭대학교 여의도성모병원',a:'서울 영등포구 63로 10',rep:'1661-7575',er:'02-3779-1199',source:'https://www.cmcsungmo.or.kr/hospitalguide.emergency.sp'},
 {d:'영등포구',n:'한림대학교 강남성심병원',a:'서울 영등포구 신길로 1',rep:'1577-5587',er:'02-829-5119',source:'https://kangnam.hallym.or.kr/hallymuniv_sub.asp?left_menu=left_mguide&screen=ptm310'},
 {d:'영등포구',n:'명지성모병원',a:'서울 영등포구 도림로 156',rep:'1899-1475',er:'02-829-7800',source:'https://www.myongji-sm.co.kr/index.php/html/120'},
@@ -120,6 +120,7 @@ function telephone(label, number, primary = false) {
     label + ' ' + number + '</a>';
 }
 
+const reviewedContacts={'이대서울병원 응급의료센터':'2026-12-05','성애병원':'2026-12-05'};
 function hospitalCard(hospital) {
   const sharedNumber = hospital.er && hospital.er === hospital.rep;
   const phoneLinks = sharedNumber
@@ -131,7 +132,7 @@ function hospitalCard(hospital) {
   const mapQuery = hospital.n.replace(/ 응급의료센터$/, '') + ' ' + hospital.a;
   return '<article class="card"><b>' + hospital.n + '</b> <button type="button" class="fav-toggle" data-favorite="'+hospital.n+'" aria-pressed="'+favorites.has(hospital.n)+'">'+(favorites.has(hospital.n)?'★':'☆')+' 즐겨찾기</button><div class="muted">' +
     hospital.d + ' · ' + hospital.a + '</div><div class="actions">' + phoneLinks +
-    '</div>' + numberNote + specialtyNote + '<div class="actions">' +
+    '</div>' + numberNote + specialtyNote + (reviewedContacts[hospital.n]?'<div class="muted hospital-note">공식 페이지 번호 비교 확인: '+reviewedContacts[hospital.n]+'</div>':'') + '<div class="actions">' +
     '<a href="https://map.naver.com/p/search/' + encodeURIComponent(mapQuery) +
     '" target="_blank" rel="noopener" aria-label="길찾기 (네이버 지도)">길찾기</a>' +
     '<a href="' + hospital.source + '" target="_blank" rel="noopener">병원 안내 출처</a></div></article>';
