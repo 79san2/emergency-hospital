@@ -21,6 +21,25 @@ ALLOWED = {
     "대림성모병원": {"www.drh.co.kr"},
 }
 
+# Existing registered hospital web domains, for read-only comparison.
+# A third-party page or a PDF is not treated as proof of an ER direct number.
+AUDIT_HOSTS = {
+    "이대서울병원 응급의료센터": {"seoul.eumc.ac.kr"},
+    "서울부민병원": {"bumin.co.kr", "www.bumin.co.kr"},
+    "미즈메디병원": {"www.mizmedi.com", "mizmedi.com"},
+    "우리들병원": {"seoul.wooridul.co.kr"},
+    "이대목동병원 응급의료센터": {"mokdong.eumc.ac.kr"},
+    "한림대학교 한강성심병원": {"hangang.hallym.or.kr"},
+    "한강수병원": {"www.hangangsoo.co.kr", "hangangsoo.co.kr"},
+    "성애병원": {"www.sungae.co.kr", "sungae.co.kr"},
+    "가톨릭대학교 여의도성모병원": {"www.cmcseoul.or.kr", "cmcseoul.or.kr"},
+    "한림대학교 강남성심병원": {"kangnam.hallym.or.kr"},
+    "명지성모병원": {"www.myongji-sm.co.kr", "myongji-sm.co.kr"},
+    "대림성모병원": {"drh.co.kr", "www.drh.co.kr"},
+    "씨엠병원": {"www.cm-hospital.co.kr", "cm-hospital.co.kr"},
+    "영등포병원": {"www.ydphospital.com", "ydphospital.com"},
+}
+# Candidates for previously missing numbers remain restricted to ALLOWED.
 def normalize(number):
     digits = re.sub(r"\D", "", number)
     if digits.startswith("02") and len(digits) in (9, 10):
@@ -31,12 +50,12 @@ def normalize(number):
 
 def lookup(url, name, representative):
     host = (urlparse(url).hostname or "").lower()
-    if host not in ALLOWED[name] or urlparse(url).scheme != "https":
+    if host not in AUDIT_HOSTS.get(name, set()) or urlparse(url).scheme != "https":
         return None
     request = urllib.request.Request(url, headers={"User-Agent": "EmergencyHospitalContactAudit/1.0"})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            if response.geturl().split("/")[2].lower() not in ALLOWED[name]:
+            if (urlparse(response.geturl()).hostname or "").lower() not in AUDIT_HOSTS.get(name, set()):
                 return None
             raw = response.read(1500000)
             charset = response.headers.get_content_charset() or "utf-8"
@@ -63,21 +82,36 @@ def main():
     updated = original
     attempted = 0
     added = 0
+    unresolved = 0
+    details = []
     for row in ROW.finditer(original):
         name, number = row.group("name"), row.group("er")
-        if name not in ALLOWED or number:
+        source = row.group("source")
+        entry = {"name": name, "registered": number, "source": source}
+        if (urlparse(source).hostname or "").lower() not in AUDIT_HOSTS.get(name, set()) or urlparse(source).scheme != "https":
+            entry["status"] = "manual_review"
+            details.append(entry)
             continue
         attempted += 1
-        found = lookup(row.group("source"), name, row.group("rep"))
+        found = lookup(source, name, row.group("rep"))
         if not found:
-            print(f"{name}: no unambiguous official direct number; unchanged")
-            continue
-        added += 1
-        old = row.group(0)
-        new = old.replace("er:''", "er:'" + found + "'", 1)
-        updated = updated.replace(old, new, 1)
-        print(f"{name}: verified direct number added: {found}")
-    (ROOT / "er-check-status.json").write_text(json.dumps({"lastRun": datetime.datetime.now(datetime.timezone.utc).isoformat(), "attempted": attempted, "added": added, "unconfirmed": attempted-added}, ensure_ascii=False), encoding="utf-8")
+            unresolved += 1
+            entry["status"] = "unconfirmed"
+        elif number and normalize(number) == found:
+            entry["status"] = "matched"
+        elif number:
+            entry.update(status="difference_review", candidate=found)
+        elif (urlparse(source).hostname or "").lower() in ALLOWED.get(name, set()):
+            added += 1
+            old = row.group(0)
+            updated = updated.replace(old, old.replace("er:''", "er:'" + found + "'", 1), 1)
+            entry.update(status="added", candidate=found)
+        else:
+            entry.update(status="candidate_review", candidate=found)
+        details.append(entry)
+        print(f"{name}: {entry['status']}")
+    counts = {status: sum(x["status"] == status for x in details) for status in ("matched", "difference_review", "candidate_review", "manual_review")}
+    (ROOT / "er-check-status.json").write_text(json.dumps({"lastRun": datetime.datetime.now(datetime.timezone.utc).isoformat(), "attempted": attempted, "added": added, "unconfirmed": unresolved, "total": len(details), **counts, "details": details}, ensure_ascii=False, indent=2), encoding="utf-8")
     if updated != original:
         INDEX.write_text(updated, encoding="utf-8")
     else:
