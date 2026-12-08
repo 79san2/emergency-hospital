@@ -1,0 +1,73 @@
+name: Care ON structure and data checks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 0 1 * *'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'care-on/**'
+      - 'integrated-care/**'
+      - 'guide-reader/**'
+      - 'er-check-status.json'
+      - '.github/workflows/check-care-on.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links, JavaScript and dataset integrity
+        run: |
+          python - <<'PY'
+          import json, pathlib, re, subprocess, tempfile
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          root = pathlib.Path.cwd()
+          pages = ['index.html','care-on/index.html','integrated-care/index.html','guide-reader/index.html']
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag in ('a','link','script'):
+                      self.urls += [v for k,v in attrs if k in ('href','src') and v]
+          for rel in pages:
+              path=root/rel
+              s=path.read_text(encoding='utf-8')
+              parser=Links(); parser.feed(s)
+              for url in parser.urls:
+                  u=urlsplit(url)
+                  if u.scheme or u.netloc or not u.path: continue
+                  target=root/unquote(u.path).removeprefix('/emergency-hospital/') if u.path.startswith('/emergency-hospital/') else path.parent/unquote(u.path)
+                  if target.is_dir(): target=target/'index.html'
+                  assert target.is_file(), (rel,url)
+              for js in re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',s):
+                  if not js.strip(): continue
+                  with tempfile.NamedTemporaryFile(suffix='.js') as f:
+                      f.write(js.encode());f.flush()
+                      subprocess.run(['node','--check',f.name],check=True)
+              print('OK:',rel)
+          d=json.loads((root/'integrated-care/data.json').read_text())
+          rows=d['records']
+          assert rows and len({r['id'] for r in rows})==len(rows),'missing or duplicate provider IDs'
+          for r in rows:
+              assert all(r.get(k) for k in ('id','name','type','district')),r.get('id')
+          h=(root/'index.html').read_text()
+          names=re.findall(r"\{d:'[^']+',n:'([^']+)',a:'[^']+',rep:'[^']+',er:'[^']*',source:'[^']+'\}",h)
+          assert names and len(set(names))==len(names),'missing or duplicate hospital names'
+          print('Hospitals:',len(names),'Provider records:',len(rows),'Team contacts:',sum(bool(r.get('teamPhone')) for r in rows))
+          print('Missing capacity/current/waiting:',*[sum(r.get(k) in (None,'') for r in rows) for k in ('userCapacity','userCurrent','userWaiting')])
+          guide=(root/'guide-reader/index.html').read_text()
+          quick=[int(n) for n in re.findall(r'data-page="(\d+)"',guide)]
+          assert quick and all(1<=n<=483 for n in quick),'invalid guide page links'
+          print('Guide shortcuts:',len(quick))
+          status=root/'er-check-status.json'
+          if status.exists():
+              a=json.loads(status.read_text())
+              assert a.get('lastRun'),'missing ER audit execution date'
+              print('ER audit execution date:',a['lastRun'])
+          else: print('WARNING: ER audit status file missing')
+          PY
