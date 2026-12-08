@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const source="https://www.koddi.or.kr/system/download.jsp?fileName=20260923151842004.pdf&filePath=%2Fhp_board%2FATT4%2F20260923151842004.pdf&filename=2026%EB%85%84%2B%EC%B5%9C%EC%A4%91%EC%A6%9D%2B%EB%B0%9C%EB%8B%AC%EC%9E%A5%EC%95%A0%EC%9D%B8%2B%ED%86%B5%ED%95%A9%EB%8F%8C%EB%B4%84%EC%84%9C%EB%B9%84%EC%8A%A4%2B%EC%82%AC%EC%97%85%2B%EC%95%88%EB%82%B4.pdf&subType=ATT4&type=hp_board";
 let doc=null,page=1,zoom=1,renderTask=null,renderSeq=0,searchSeq=0,loading=false,loadingTask=null;
 const cache=new Map();
+let pendingQuery=new URLSearchParams(location.search).get('q')||'';
 const expectedHash='02ac21fbec72c101010cb613775a02933e00e6ef862126d7c81cc5df7e24b9e9';
 const normal=s=>s.normalize('NFKC').replace(/[\s\u00ad\u200b-\u200d\ufeff]/g,'').toLowerCase();
 let pdfjs;
@@ -28,6 +29,7 @@ async function openPdf(bytes,remember=false){
  $('controls').hidden=false;status('2026년 원본 483쪽 확인 · 문서 내용은 수정하지 않습니다.');
  if(remember){try{await store('put',bytes.slice(0));status('2026년 원본 확인 · 이 기기에 저장 완료')}catch{status('원본 열기 완료 · 기기 저장은 실패했습니다.')}}
  await render();
+ if(pendingQuery){$('query').value=pendingQuery;pendingQuery='';$('searchForm').requestSubmit();}
  }catch(e){status('열기 실패: '+(e.message||'원본 파일을 확인하세요.'))}
  finally{loading=false;$('file').disabled=false;$('tryOfficial').disabled=false}
 }
@@ -63,5 +65,5 @@ $('searchForm').onsubmit=async e=>{
 };
 $('cancel').onclick=()=>{++searchSeq;$('cancel').hidden=true;$('searchInfo').textContent='검색 중단 · 현재까지의 결과만 표시'};
 addEventListener('resize',()=>{if(doc)render()});
-(async()=>{try{const bytes=await store('get');if(bytes)await openPdf(bytes,false)}catch{}})();
+(async()=>{try{const bytes=await store('get');if(bytes)await openPdf(bytes,false);else if(pendingQuery)status('검색어: '+pendingQuery+' · 원본 PDF를 열면 검색을 시작합니다.')}catch{}})();
 </script></html>
