@@ -75,7 +75,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 19px
 <div id="burn" class="card detail"><b>화상</b><p>흐르는 시원한 물로 20분 정도 식히세요. 얼음·연고를 바르거나 물집을 터뜨리지 마세요. 넓은 화상, 얼굴·손 화상, 전기·화학 화상은 119 또는 응급실 평가가 필요합니다.</p></div>
 <div id="poison" class="card detail"><b>중독·이물질 섭취</b><p>억지로 토하게 하지 말고 제품명·섭취량·시간을 확인하세요. 의식저하, 호흡곤란, 경련이 있으면 즉시 119에 신고하세요.</p></div>
 <div id="eye" class="card detail"><b>눈·얼굴 손상</b><p>눈을 비비거나 누르지 마세요. 화학물질이 들어갔다면 흐르는 물로 씻으면서 119 또는 응급실에 연락하세요. 시력 저하나 안구 관통 의심은 즉시 응급평가가 필요합니다.</p></div>
-<h2 id="results-heading">응급실 병원 찾기</h2><div class="results"><div class="filters"><label for="district">지역 선택</label><select id="district"><option value="all">전체 지역</option><option>강서구</option><option>양천구</option><option>영등포구</option></select><button id="reset" type="button">선택 초기화</button></div><p id="status" class="muted" role="status"></p></div><div id="hospitals"></div>
+<h2 id="results-heading">응급실 병원 찾기</h2><div class="results"><div class="filters"><label for="district">지역 선택</label><select id="district"><option value="all">전체 지역</option><option>강서구</option><option>양천구</option><option>영등포구</option></select><button id="reset" type="button">선택 초기화</button></div><input id="hospitalSearch" type="search" aria-label="병원명 또는 주소 검색" placeholder="병원명·주소 검색" style="width:100%;margin-top:10px;padding:12px;border:1px solid #ccd9d5;border-radius:10px;font:inherit"><p id="status" class="muted" role="status"></p></div><div id="hospitals"></div>
 <div class="note">※ 응급실 운영 병원과 응급의료기관 지정 병원이 함께 표시됩니다. 응급실 직통번호를 확인하지 못한 곳은 대표번호만 표시했습니다. 병원별 진료 가능 분야와 수용 여부는 방문 전 전화로 확인하세요. 중증 응급상황은 119에 신고하세요.</div><div class="actions"><a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 E-Gen</a></div></main><footer>개인 참고용 안내 · 실제 이송 및 진료 판단은 119와 의료기관 안내를 따르세요.</footer>
 <script>
 const hs=[
@@ -108,6 +108,10 @@ const situationHospitals={
  eye:['이대서울병원','이대목동병원','여의도성모병원','강남성심병원','성애병원']
 };
 const district = document.getElementById('district');
+const hospitalSearch=document.getElementById('hospitalSearch');
+const searchNorm=s=>String(s||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+hospitalSearch.value=new URLSearchParams(location.search).get('q')||'';
+hospitalSearch.addEventListener('input',render);
 const heading = document.getElementById('results-heading');
 const situationButtons = [...document.querySelectorAll('.grid button')];
 let selectedSituation = null;
@@ -142,11 +146,12 @@ function render() {
   const names = selectedSituation ? situationHospitals[selectedSituation] : null;
   const matches = hs.filter(hospital =>
     (district.value === 'all' || hospital.d === district.value) &&
+    searchNorm([hospital.n,hospital.a,hospital.d].join(' ')).includes(searchNorm(hospitalSearch.value)) &&
     (!names || names.some(name => hospital.n.includes(name)))
   );
   document.getElementById('status').textContent = matches.length
     ? '병원 ' + matches.length + '곳 · 방문 전 진료 및 수용 가능 여부를 전화로 확인하세요.'
-    : '이 지역에 표시할 병원이 없습니다. 전체 지역을 선택해 확인하세요.';
+    : '검색 조건에 맞는 병원이 없습니다. 검색어와 지역을 확인하세요.';
   document.getElementById('hospitals').innerHTML = matches.sort((a,b)=>Number(favorites.has(b.n))-Number(favorites.has(a.n))).map(hospitalCard).join('');
 }
 
@@ -169,6 +174,7 @@ situationButtons.forEach(button => button.setAttribute('aria-pressed', 'false'))
 district.addEventListener('change', render);
 document.getElementById('reset').addEventListener('click', () => {
   district.value = 'all';
+  hospitalSearch.value='';
   show(null);
 });
 async function syncDirectNumbers() {
