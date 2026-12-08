@@ -306,7 +306,13 @@
       "addressSource": "강남구청 장애인복지시설 현황",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%B6%A9%ED%98%84%EB%B3%B5%EC%A7%80%EA%B4%80",
       "staffCapacity": "",
-      "staffCurrent": ""
+      "staffCurrent": "",
+      "teamName": "통합돌봄팀",
+      "teamPhone": "02-2192-0648",
+      "teamPhoneSource": "강남구 스마트 장애인복지포털 충현복지관 주요사업 안내",
+      "teamPhoneSourceUrl": "https://www.gangnam.go.kr/etc/information/disability_support/index2.html?mid=ID0202",
+      "teamPhoneNote": "강남구 공식 사업별 연락처 공개자료 확인. 실제 담당 변경 여부는 전화 확인 필요.",
+      "teamPhoneCheckedDate": "2026-12-08"
     },
     {
       "id": "seoul-015",
@@ -664,7 +670,13 @@
       "verificationLevel": "candidate",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B1%EB%AF%BC%EB%B3%B5%EC%A7%80%EA%B4%80",
       "staffCapacity": "",
-      "staffCurrent": ""
+      "staffCurrent": "",
+      "teamName": "맞춤서비스팀 (과거 공개 문의처)",
+      "teamPhone": "02-933-0392",
+      "teamPhoneSource": "성민복지관 기관 안내책자 공개본",
+      "teamPhoneSourceUrl": "https://fliphtml5.com/fvwgx/iilj/%EC%84%B1%EB%AF%BC%EB%B3%B5%EC%A7%80%EA%B4%80/",
+      "teamPhoneNote": "과거 기관 안내책자 14쪽 문의처. 현재 팀명·번호 및 지정 상태는 별도 확인 필요.",
+      "teamPhoneCheckedDate": "2026-12-08"
     },
     {
       "id": "candidate-yangcheon-20261115",
