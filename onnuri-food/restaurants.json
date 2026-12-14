@@ -50,5 +50,44 @@
     "coordinateSource": "https://findby.co.kr/details/07705-115004145051-st-652b277e8c641f9e3896be16",
     "coordinateType": "building",
     "checked": "2026-12-14"
+  },
+  {
+    "name": "화곡영양족발",
+    "address": "서울특별시 강서구 초록마을로2길 48",
+    "category": "족발",
+    "lat": 37.5432555,
+    "lon": 126.8435047,
+    "digital": true,
+    "paper": true,
+    "source": "https://onurimarket.com/market/2789d48e380fd54a",
+    "coordinateSource": "https://findby.co.kr/details/07721-115004145466-st-652b21868c641f9e3894cbb7",
+    "coordinateType": "building",
+    "checked": "2026-12-14"
+  },
+  {
+    "name": "홍두깨손칼국수",
+    "address": "서울특별시 강서구 초록마을로2길 48",
+    "category": "칼국수",
+    "lat": 37.5432555,
+    "lon": 126.8435047,
+    "digital": true,
+    "paper": true,
+    "source": "https://onurimarket.com/market/2789d48e380fd54a",
+    "coordinateSource": "https://findby.co.kr/details/07721-115004145466-st-652b21868c641f9e3894cbb7",
+    "coordinateType": "building",
+    "checked": "2026-12-14"
+  },
+  {
+    "name": "송림보리밥칼국수",
+    "address": "서울특별시 강서구 월정로30길 60",
+    "category": "보리밥·칼국수",
+    "lat": 37.5348215,
+    "lon": 126.8392997,
+    "digital": true,
+    "paper": true,
+    "source": "https://market.guidejung.com/market/d452dd16",
+    "coordinateSource": "https://findby.co.kr/details/07767-115004145449-st-652b20238c641f9e38944f26",
+    "coordinateType": "building",
+    "checked": "2026-12-14"
   }
 ]
