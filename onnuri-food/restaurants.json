@@ -1,0 +1,54 @@
+[
+  {
+    "name": "생선굽찌 등촌본점",
+    "address": "서울특별시 강서구 공항대로 423",
+    "category": "생선구이",
+    "lat": 37.5555674,
+    "lon": 126.8543717,
+    "digital": true,
+    "paper": null,
+    "source": "https://market.mustarddata.com/voucher/onnuri/seoul/%EA%B0%95%EC%84%9C%EA%B5%AC/",
+    "coordinateSource": "https://ko.findby.co.kr/details/07571-115002005007-st-652b1ad38c641f9e38925b66",
+    "coordinateType": "building",
+    "checked": "2026-12-14"
+  },
+  {
+    "name": "현이네초밥가게",
+    "address": "서울특별시 강서구 공항대로45길 44",
+    "category": "일식·초밥",
+    "lat": 37.5568048,
+    "lon": 126.8558121,
+    "digital": true,
+    "paper": null,
+    "source": "https://market.mustarddata.com/voucher/onnuri/seoul/%EA%B0%95%EC%84%9C%EA%B5%AC/",
+    "coordinateSource": "https://findby.co.kr/details/07569-115004145188-st-652b1ad58c641f9e38925c40",
+    "coordinateType": "building",
+    "checked": "2026-12-14"
+  },
+  {
+    "name": "미가추어탕",
+    "address": "서울특별시 강서구 강서로45길 5",
+    "category": "추어탕",
+    "lat": 37.547861,
+    "lon": 126.8358351,
+    "digital": true,
+    "paper": null,
+    "source": "https://market.mustarddata.com/voucher/onnuri/seoul/%EA%B0%95%EC%84%9C%EA%B5%AC/",
+    "coordinateSource": "https://findby.co.kr/details/07705-115004145052-st-652b22408c641f9e3895099b",
+    "coordinateType": "building",
+    "checked": "2026-12-14"
+  },
+  {
+    "name": "맛남굼터",
+    "address": "서울특별시 강서구 강서로45가길 10",
+    "category": "고기구이",
+    "lat": 37.547491,
+    "lon": 126.8353869,
+    "digital": true,
+    "paper": null,
+    "source": "https://market.mustarddata.com/voucher/onnuri/seoul/%EA%B0%95%EC%84%9C%EA%B5%AC/",
+    "coordinateSource": "https://findby.co.kr/details/07705-115004145051-st-652b277e8c641f9e3896be16",
+    "coordinateType": "building",
+    "checked": "2026-12-14"
+  }
+]
