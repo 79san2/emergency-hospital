@@ -1,0 +1,57 @@
+name: 서울 온누리 식당 데이터 갱신
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/onnuri-data.yml'
+      - 'onnuri-food/build_restaurants.py'
+      - 'onnuri-food/download_public.py'
+permissions:
+  contents: write
+concurrency:
+  group: onnuri-food-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download official public data
+        run: |
+          python onnuri-food/download_public.py 3060079 "$RUNNER_TEMP/merchants.csv"
+          python onnuri-food/download_public.py 15083033 "$RUNNER_TEMP/shops.zip"
+      - name: Match and validate
+        run: |
+          cp onnuri-food/restaurants.json "$RUNNER_TEMP/restaurants.json"
+          python onnuri-food/build_restaurants.py "$RUNNER_TEMP/merchants.csv" "$RUNNER_TEMP/shops.zip" --out "$RUNNER_TEMP/restaurants.json"
+          python - <<'PY'
+          import json, os, pathlib, math
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          old=json.loads(pathlib.Path("onnuri-food/restaurants.json").read_text())
+          new=json.loads((temp/"restaurants.json").read_text())
+          assert len(new)>len(old), "No increase; existing data preserved"
+          assert len(new)>=100, "Too few matches; review input and matching"
+          assert all(isinstance(x.get("name"),str) and x["name"] and isinstance(x.get("address"),str) and x["address"].startswith("서울") and math.isfinite(x["lat"]) and math.isfinite(x["lon"]) and 37.4<=x["lat"]<=37.75 and 126.75<=x["lon"]<=127.2 and (x.get("digital") is True or x.get("paper") is True) for x in new)
+          print(f"Validated {len(new)} records")
+          pathlib.Path("onnuri-food/restaurants.json").write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+      - name: Publish validated dataset only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add onnuri-food/restaurants.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update validated Seoul Onnuri restaurants"
+          git push
+      - name: Preserve matching report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onnuri-match-report
+          path: |
+            ${{ runner.temp }}/restaurants.unmatched.json
+          if-no-files-found: ignore
