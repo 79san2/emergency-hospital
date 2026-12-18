@@ -415,6 +415,9 @@ function getBodyText(i){
  if(!bodyTextCache.has(i)){const temp=document.createElement('div');temp.innerHTML=bodies[i]().replace(/<\/(?:p|li|td|th|h[1-6]|div|tr)>/gi,'$& ');bodyTextCache.set(i,(temp.textContent||'').replace(/\s+/g,' ').trim());}
  return bodyTextCache.get(i);
 }
+function formQuery(q){const m=q.match(/^서식(\d+(?:-\d+)?)(?:호)?$/u);return m?m[1]:null}
+function formHeading(text,id,page){if(!id||page<332)return false;const q=normal(text).slice(0,160);return q.includes('[서식'+id+'호]')||q.includes('[서식'+id+']')||q.includes('【서식'+id+'호】')||q.includes('【서식'+id+'】')}
+function searchMatch(text,q,id){const t=normal(text);if(!id)return t.includes(q);return new RegExp('서식'+id+'(?:호|(?=[^0-9-]|$))','u').test(t)}
 function excerpt(text,q){
  const raw=text.replace(/\s+/g,' ').trim(),chars=Array.from(raw);let normalized='',positions=[];
  for(let i=0;i<chars.length;i++){const part=normal(chars[i]);normalized+=part;for(let j=0;j<part.length;j++)positions.push(i)}
@@ -433,8 +436,8 @@ $('searchForm').onsubmit=async e=>{
  if(token!==searchSeq)return;const i=ids[idx];const body=getBodyText(i);let raw=idxData?idxData.pages[i-1]:'';
  if(active&&!idxData){raw=pdfTextCache.get(i);if(raw===undefined){try{const p=await active.getPage(i),t=await p.getTextContent();raw=t.items.map(x=>x.str||'').join(' ');if(token!==searchSeq)return;pdfTextCache.set(i,raw)}catch{errors++;raw=''}}}
  if(token!==searchSeq)return;
- const fromBody=normal(body).includes(q),fromRaw=normal(raw).includes(q);
- if(fromBody||fromRaw){hits++;const b=document.createElement('button');b.type='button';b.className='search-hit';const label=document.createElement('strong');label.textContent=(fromBody?'본문 ':doc?'PDF 원문 검색 ':'검색 텍스트 ')+i+'쪽';const preview=document.createElement('small');preview.textContent=excerpt(fromBody?body:raw,q);b.append(label,preview);b.onclick=()=>{mode=fromBody?'body':doc?'original':'extract';go(i);$('viewer').scrollIntoView({block:'start'});};$('results').append(b)}
+ const id=formQuery(q),fromBody=searchMatch(body,q,id),fromRaw=searchMatch(raw,q,id);
+ if(fromBody||fromRaw){hits++;const b=document.createElement('button');b.type='button';b.className='search-hit';const label=document.createElement('strong');label.textContent=(fromBody?'본문 ':doc?'PDF 원문 검색 ':'검색 텍스트 ')+i+'쪽';const preview=document.createElement('small');preview.textContent=excerpt(fromBody?body:raw,q);const direct=formHeading(body,id,i)||formHeading(raw,id,i);if(direct)label.textContent='해당 서식 · '+i+'쪽';b.append(label,preview);b.onclick=()=>{mode=fromBody?'body':doc?'original':'extract';go(i);$('viewer').scrollIntoView({block:'start'});};if(direct){const target=$('results');const next=Array.from(target.children).find(x=>x.dataset.direct!=='yes');b.dataset.direct='yes';target.insertBefore(b,next||null)}else $('results').append(b)}
  if((idx+1)%20===0||idx+1===ids.length){$('searchInfo').textContent=scope+' '+(idx+1)+'/'+ids.length+'쪽 검색 · '+hits+'건';await new Promise(r=>requestAnimationFrame(r))}
  }
  if(token===searchSeq)$('searchInfo').textContent=scope+' '+ids.length+'쪽 중 '+hits+'쪽 검색됨'+(errors?' · PDF 추출 실패 '+errors+'쪽':'')+(idxData?' · 문자 추출 '+idxData.pages.filter(x=>x.trim()).length+'쪽 · 이미지 글자는 검색되지 않을 수 있습니다.':active?' · 이미지 글자는 누락될 수 있습니다.':' · 전체 검색은 검색 데이터 또는 PDF 연결 후 가능합니다.');
