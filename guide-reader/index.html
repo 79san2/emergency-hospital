@@ -397,7 +397,7 @@ async function render(){
 function go(n){page=Math.max(1,Math.min(doc?doc.numPages:483,Math.trunc(Number(n)||1)));if(!doc)pendingPage=page;render()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{const p=Number(b.dataset.page);mode='body';go(p);$('viewer').scrollIntoView({block:'start'});}));
 document.querySelectorAll('[data-toc-page]').forEach(b=>b.addEventListener('click',()=>{const p=Number(b.dataset.tocPage);mode=bestPageMode(p);go(p);$('viewer').scrollIntoView({block:'start'});}));
-$('formFilter').oninput=()=>{const q=normal($('formFilter').value);let n=0;document.querySelectorAll('.form-group').forEach(g=>{let hits=0;g.querySelectorAll('[data-form-entry]').forEach(b=>{const id=b.dataset.formEntry;const match=!q||normal(b.textContent).includes(q)||normal(id).replace(/호$/,'')===q;b.hidden=!match;if(match)hits++});g.hidden=!!q&&!hits;if(q&&hits)g.open=true;n+=hits});$('formFilterStatus').textContent=q?'검색된 서식 '+n+'종':'전체 88종'};
+$('formFilter').oninput=()=>{const q=normal($('formFilter').value);let n=0;document.querySelectorAll('.form-group').forEach(g=>{let hits=0;g.querySelectorAll('[data-form-entry]').forEach(b=>{const id=b.dataset.formEntry;const match=matchesFormEntry(b.textContent,id,q);b.hidden=!match;if(match)hits++});g.hidden=!!q&&!hits;if(q&&hits)g.open=true;n+=hits});$('formFilterStatus').textContent=q?'검색된 서식 '+n+'종':'전체 88종'};
 
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)await openPdf(await f.arrayBuffer(),$('remember').checked);e.target.value=''};
 $('tryOfficial').onclick=async()=>{if(loading)return;status('공식 첨부파일 연결 중…');try{const r=await fetch(source,{credentials:'omit',signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();await openPdf(await r.arrayBuffer(),$('remember').checked)}catch{status('자동 연결이 제한됩니다. 공식 PDF 다운로드 후 파일 선택을 이용하세요.')}};
@@ -435,9 +435,10 @@ function getBodyText(i){
  if(!bodyTextCache.has(i)){const temp=document.createElement('div');temp.innerHTML=bodies[i]().replace(/<\/(?:p|li|td|th|h[1-6]|div|tr)>/gi,'$& ');bodyTextCache.set(i,(temp.textContent||'').replace(/\s+/g,' ').trim());}
  return bodyTextCache.get(i);
 }
-function formQuery(q){const m=q.match(/^서식(\d+(?:-\d+)?)(?:호)?$/u);return m?m[1]:null}
-function formHeading(text,id,page){if(!id||page<332)return false;const q=normal(text).slice(0,160);return q.includes('[서식'+id+'호]')||q.includes('[서식'+id+']')||q.includes('【서식'+id+'호】')||q.includes('【서식'+id+'】')}
-function searchMatch(text,q,id){const t=normal(text);if(!id)return t.includes(q);return new RegExp('서식'+id+'(?:호|(?=[^0-9-]|$))','u').test(t)}
+function formQuery(q){const m=q.match(/^(서식|별첨)(\d+(?:-\d+)?)(?:호)?$/u);return m?{kind:m[1],number:m[2]}:null}
+function formHeading(text,id,page){if(!id||(id.kind==='별첨'?page<470:page<332||page>=470))return false;const q=normal(text).slice(0,200),key=id.kind+id.number;return ['['+key+'호]','['+key+']','【'+key+'호】','【'+key+'】'].some(v=>q.includes(v))}
+function searchMatch(text,q,id){const t=normal(text);if(!id)return t.includes(q);return new RegExp(id.kind+id.number+'(?:호|(?=[^0-9-]|$))','u').test(t)}
+function matchesFormEntry(text,entry,q){if(!q)return true;const id=formQuery(q);if(id){const other=formQuery(normal(entry));return !!other&&id.kind===other.kind&&id.number===other.number}return normal(text).includes(q)}
 function excerpt(text,q){
  const raw=text.replace(/\s+/g,' ').trim(),chars=Array.from(raw);let normalized='',positions=[];
  for(let i=0;i<chars.length;i++){const part=normal(chars[i]);normalized+=part;for(let j=0;j<part.length;j++)positions.push(i)}
