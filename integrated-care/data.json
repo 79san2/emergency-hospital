@@ -459,17 +459,25 @@
       "direct": "",
       "userCapacity": null,
       "userCurrent": null,
-      "verified": "2026-11-15",
-      "status": "공식 지원기관 검색결과에서 서울 소재 주간 개별형 제공기관 및 대표 문의번호 확인. 기관별 최신 지정기간·정원·현원은 별도 확인 필요.",
-      "source": "한국장애인개발원 중앙센터 지원기관 찾기 - 최중증 통합돌봄 주간 개별형",
-      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=214",
+      "verified": "2026-12-30",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-915-9200. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=310",
       "verificationLevel": "official_directory",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B1%EB%B6%81%EC%9E%A5%EC%95%A0%EC%9D%B8%EB%B3%B5%EC%A7%80%EA%B4%80",
       "address": "서울특별시 성북구 화랑로 130",
       "addressSource": "구로구청 장애인복지관 시설정보",
       "addressSourceUrl": "https://www.guro.go.kr/www/contents.do?key=2315",
       "staffCapacity": "",
-      "staffCurrent": ""
+      "staffCurrent": "",
+      "previousEvidence": {
+        "source": "한국장애인개발원 중앙센터 지원기관 찾기 - 최중증 통합돌봄 주간 개별형",
+        "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=214",
+        "status": "공식 지원기관 검색결과에서 서울 소재 주간 개별형 제공기관 및 대표 문의번호 확인. 기관별 최신 지정기간·정원·현원은 별도 확인 필요.",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-915-9200",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-022",
@@ -481,11 +489,11 @@
       "direct": "070-7791-4673",
       "userCapacity": "",
       "userCurrent": "",
-      "verified": "2026-11-15",
-      "source": "2026년 주간 개별 1:1 제공인력 채용공고 및 기관 공개정보",
-      "sourceUrl": "https://s-win.or.kr/boarddata/view?board_data_seq=165754&board_seq=12",
-      "status": "2026년 주간 개별 1:1 운영 근거 확인 / 대표번호 및 팀 연락처 공개",
-      "verificationLevel": "operating_evidence",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=309",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-3661-3401. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "address": "서울특별시 강서구 허준로5길 37",
       "addressSource": "강서구청 장애인시설 안내",
       "naverMapUrl": "https://map.naver.com/p/search/%EB%8A%98%ED%91%B8%EB%A5%B8%EB%82%98%EB%AC%B4%EB%B3%B5%EC%A7%80%EA%B4%80",
@@ -494,7 +502,15 @@
       "teamName": "통합돌봄서비스팀",
       "teamPhone": "070-7791-4673",
       "teamPhoneSource": "2026년 통합돌봄서비스팀 유급자원봉사자 모집 공고",
-      "teamPhoneSourceUrl": "https://s-win.or.kr/boarddata/view?board_data_seq=165754&board_seq=12"
+      "teamPhoneSourceUrl": "https://s-win.or.kr/boarddata/view?board_data_seq=165754&board_seq=12",
+      "previousEvidence": {
+        "source": "2026년 주간 개별 1:1 제공인력 채용공고 및 기관 공개정보",
+        "sourceUrl": "https://s-win.or.kr/boarddata/view?board_data_seq=165754&board_seq=12",
+        "status": "2026년 주간 개별 1:1 운영 근거 확인 / 대표번호 및 팀 연락처 공개",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-3661-3401",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-023",
@@ -506,11 +522,11 @@
       "direct": "070-7458-3222",
       "userCapacity": "",
       "userCurrent": "",
-      "verified": "2026-11-15",
-      "source": "2026년 10월 주간개별 일대일 지원사업 채용공고 및 기관 조직도",
-      "sourceUrl": "https://mapowelfare.or.kr/bbs/board.php?bo_table=notice&wr_id=2910",
-      "status": "2026년 10~11월 주간개별 1:1 사업 운영 및 팀 연락처 확인",
-      "verificationLevel": "operating_evidence",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=310",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-306-6212. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "naverMapUrl": "https://map.naver.com/p/search/%EB%A7%88%ED%8F%AC%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%A2%85%ED%95%A9%EB%B3%B5%EC%A7%80%EA%B4%80",
       "address": "서울특별시 마포구 성산로4길 35",
       "addressSource": "마포장애인종합복지관 공식 찾아오시는 길",
@@ -520,7 +536,15 @@
       "teamName": "같이돌봄팀",
       "teamPhone": "070-7458-3222",
       "teamPhoneSource": "마포장애인종합복지관 공식 조직도",
-      "teamPhoneSourceUrl": "https://www.mapowelfare.or.kr/organization"
+      "teamPhoneSourceUrl": "https://www.mapowelfare.or.kr/organization",
+      "previousEvidence": {
+        "source": "2026년 10월 주간개별 일대일 지원사업 채용공고 및 기관 조직도",
+        "sourceUrl": "https://mapowelfare.or.kr/bbs/board.php?bo_table=notice&wr_id=2910",
+        "status": "2026년 10~11월 주간개별 1:1 사업 운영 및 팀 연락처 확인",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-306-6212",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-024",
@@ -532,11 +556,11 @@
       "direct": "",
       "userCapacity": "",
       "userCurrent": "",
-      "verified": "2026-11-15",
-      "source": "기관 공식 연혁(2024-11-04 제공기관 선정, 지정기간 3년)",
-      "sourceUrl": "https://www.omni.or.kr/history",
-      "status": "주간개별 1:1 제공기관 선정 확인 / 지정기간 2024-11-04~2027-11-03 공식 홈페이지에서 통합돌봄팀 운영 확인. 팀 직통번호는 미공개로 대표번호와 구분하여 미확인 유지.",
-      "verificationLevel": "operating_evidence",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=313",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-2290-3113. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "address": "서울특별시 성동구 청계천로 506",
       "addressSource": "성동구청 장애인복지시설 현황",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B1%EB%8F%99%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%A2%85%ED%95%A9%EB%B3%B5%EC%A7%80%EA%B4%80",
@@ -547,7 +571,15 @@
       "teamPhoneSource": "성동장애인종합복지관 통합돌봄팀 2월 활동기록(2025-03-07)",
       "teamPhoneSourceUrl": "https://www.omni.or.kr/gallery/8175",
       "teamPhoneNote": "2025년 공식 게시물의 문의번호 02-2290-3113, 02-2290-3120, 02-2290-3105. 2026-12-05 공개자료 재확인, 현재 담당 여부는 전화 확인 필요.",
-      "teamPhoneCheckedDate": "2026-12-05"
+      "teamPhoneCheckedDate": "2026-12-05",
+      "previousEvidence": {
+        "source": "기관 공식 연혁(2024-11-04 제공기관 선정, 지정기간 3년)",
+        "sourceUrl": "https://www.omni.or.kr/history",
+        "status": "주간개별 1:1 제공기관 선정 확인 / 지정기간 2024-11-04~2027-11-03 공식 홈페이지에서 통합돌봄팀 운영 확인. 팀 직통번호는 미공개로 대표번호와 구분하여 미확인 유지.",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-2290-3113",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-025",
@@ -559,17 +591,25 @@
       "direct": "",
       "userCapacity": "",
       "userCurrent": "",
-      "verified": "2026-11-15",
-      "source": "서울시 사회복지시설 구인정보(한국사회보장정보원), 2026-10-27 사업관리자·보조인력 채용공고",
-      "sourceUrl": "https://data.seoul.go.kr/dataList/OA-23027/S/1/datasetView.do",
-      "status": "2026-10-27 주간 개별 1:1 사업관리자 및 보조인력 채용공고 확인. 2026년 운영 근거 확인(채용공고 기준); 이용인·종사자 정원 및 현원은 미확인",
-      "verificationLevel": "operating_evidence",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=313",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-438-2690. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%9B%90%EA%B4%91%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%A2%85%ED%95%A9%EB%B3%B5%EC%A7%80%EA%B4%80",
       "address": "서울특별시 중랑구 신내로 56",
       "addressSource": "서울시의회 공개자료 - 원광장애인종합복지관 주소",
       "addressSourceUrl": "https://clik.nanet.go.kr/clikr-collection/policyinfo/77/313/2023/CLIKC7458999270797260_attach_2.pdf",
       "staffCapacity": "",
-      "staffCurrent": ""
+      "staffCurrent": "",
+      "previousEvidence": {
+        "source": "서울시 사회복지시설 구인정보(한국사회보장정보원), 2026-10-27 사업관리자·보조인력 채용공고",
+        "sourceUrl": "https://data.seoul.go.kr/dataList/OA-23027/S/1/datasetView.do",
+        "status": "2026-10-27 주간 개별 1:1 사업관리자 및 보조인력 채용공고 확인. 2026년 운영 근거 확인(채용공고 기준); 이용인·종사자 정원 및 현원은 미확인",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-438-2690",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-026",
@@ -581,16 +621,24 @@
       "direct": "070-8255-1021",
       "userCapacity": "",
       "userCurrent": "",
-      "verified": "2026-11-15",
-      "source": "2025년 주간 개별 1:1 채용공고 및 2026년 통합돌봄 활동지원 모집",
-      "sourceUrl": "https://www.seoil.ac.kr/bbs/sw/790/402063/artclView.do",
-      "status": "주간 개별 1:1 사업 운영 근거 확인 / 2026년 운영 지속 자료 확인",
-      "verificationLevel": "operating_evidence",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=310",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-3296-2114. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "address": "서울특별시 노원구 화랑로 478",
       "addressSource": "행정안전부 공공데이터 기반 시설 위치정보",
       "naverMapUrl": "https://map.naver.com/p/search/%EB%8B%A4%EC%9A%B4%EB%B3%B5%EC%A7%80%EA%B4%80",
       "staffCapacity": "",
-      "staffCurrent": ""
+      "staffCurrent": "",
+      "previousEvidence": {
+        "source": "2025년 주간 개별 1:1 채용공고 및 2026년 통합돌봄 활동지원 모집",
+        "sourceUrl": "https://www.seoil.ac.kr/bbs/sw/790/402063/artclView.do",
+        "status": "주간 개별 1:1 사업 운영 근거 확인 / 2026년 운영 지속 자료 확인",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-3296-2114",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-027",
@@ -602,11 +650,11 @@
       "direct": "02-3140-3038",
       "userCapacity": "",
       "userCurrent": "",
-      "verified": "2026-11-15",
-      "source": "2026년 통합돌봄센터 운영 게시물·조직도 및 주간 개별 1:1 프로그램 안내",
-      "sourceUrl": "https://www.welfare-center.or.kr/organization",
-      "status": "2026년 통합돌봄센터 운영 및 주간 개별 1:1 확인",
-      "verificationLevel": "operating_evidence",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=310",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-3140-3038. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%84%9C%EB%8C%80%EB%AC%B8%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%A2%85%ED%95%A9%EB%B3%B5%EC%A7%80%EA%B4%80",
       "address": "서울특별시 서대문구 북아현로 24",
       "addressSource": "서대문장애인종합복지관 공식 오시는 길",
@@ -616,7 +664,15 @@
       "teamName": "통합돌봄센터",
       "teamPhone": "02-3140-3038",
       "teamPhoneSource": "서대문장애인종합복지관 공식 조직도(통합돌봄센터 팀장)",
-      "teamPhoneSourceUrl": "https://www.welfare-center.or.kr/organization"
+      "teamPhoneSourceUrl": "https://www.welfare-center.or.kr/organization",
+      "previousEvidence": {
+        "source": "2026년 통합돌봄센터 운영 게시물·조직도 및 주간 개별 1:1 프로그램 안내",
+        "sourceUrl": "https://www.welfare-center.or.kr/organization",
+        "status": "2026년 통합돌봄센터 운영 및 주간 개별 1:1 확인",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-3140-3038",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-028",
@@ -628,17 +684,25 @@
       "direct": "",
       "userCapacity": "",
       "userCurrent": "",
-      "verified": "2026-11-15",
-      "source": "2024년 보건복지부 공모 선정 및 주간 개별형 통합돌봄서비스 운영 보도 / 기관 기본정보",
-      "sourceUrl": "https://www.yna.co.kr/view/AKR20241018107200004",
-      "status": "주간 개별형 운영 근거 확인 / 대표번호 기관 기본정보 확인",
-      "verificationLevel": "operating_evidence",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=313",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-446-1237. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%A0%95%EB%A6%BD%ED%9A%8C%EA%B4%80",
       "address": "서울특별시 광진구 워커힐로 93",
       "addressSource": "한국장애인개발원 중증장애인 직업재활 통합관리 시스템 기관정보",
       "addressSourceUrl": "https://vr.koddi.or.kr/org/org_info_view.jsp?orgCd=123456789000048&seOrgKnd1=5&seSysType=vr",
       "staffCapacity": "",
-      "staffCurrent": ""
+      "staffCurrent": "",
+      "previousEvidence": {
+        "source": "2024년 보건복지부 공모 선정 및 주간 개별형 통합돌봄서비스 운영 보도 / 기관 기본정보",
+        "sourceUrl": "https://www.yna.co.kr/view/AKR20241018107200004",
+        "status": "주간 개별형 운영 근거 확인 / 대표번호 기관 기본정보 확인",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-446-1237",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "name": "구립용산장애인복지관",
@@ -662,12 +726,12 @@
       "district": "노원구",
       "address": "서울특별시 노원구",
       "phone": "02-933-0401",
-      "status": "2023년 최중증 통합돌봄서비스 사업 시작 및 2025년 가족지원 프로그램 확인. 2026년 현행 주간 개별형 제공기관 여부 추가 확인 필요",
-      "source": "기관 연혁 및 2025 서울시 장애인 프로그램 자료",
-      "sourceUrl": "https://xn--o39a94xuxfdrev3b02a7il0df4ec51a07g.kr/post_file_download.cm?c=YTo1OntzOjEwOiJib2FyZF9jb2RlIjtzOjIyOiJiMjAyMDA0MDZiNTQxNmY2YzYzODVmIjtzOjk6InBvc3RfY29kZSI7czoyMjoicDIwMjUwMzI0MWY0OTJiZDMxNmIyZSI7czo5OiJmaWxlX2NvZGUiO3M6MjI6InAyMDI1MDMyNDExNjFkOGU2YTVmNjUiO3M6MTk6InBvc3RfZG93bmxvYWRfdG9rZW4iO3M6MTM6IjY5YzFjYmE2MTIwNTIiO3M6MTE6Im1lbWJlcl9jb2RlIjtOO30%3D",
-      "verified": "2026-11-15",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-931-0392. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=310",
+      "verified": "2026-12-30",
       "id": "candidate-sungmin",
-      "verificationLevel": "candidate",
+      "verificationLevel": "official_directory",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%84%B1%EB%AF%BC%EB%B3%B5%EC%A7%80%EA%B4%80",
       "staffCapacity": "",
       "staffCurrent": "",
@@ -676,7 +740,15 @@
       "teamPhoneSource": "성민복지관 기관 안내책자 공개본",
       "teamPhoneSourceUrl": "https://fliphtml5.com/fvwgx/iilj/%EC%84%B1%EB%AF%BC%EB%B3%B5%EC%A7%80%EA%B4%80/",
       "teamPhoneNote": "과거 기관 안내책자 14쪽 문의처. 현재 팀명·번호 및 지정 상태는 별도 확인 필요.",
-      "teamPhoneCheckedDate": "2026-12-08"
+      "teamPhoneCheckedDate": "2026-12-08",
+      "previousEvidence": {
+        "source": "기관 연혁 및 2025 서울시 장애인 프로그램 자료",
+        "sourceUrl": "https://xn--o39a94xuxfdrev3b02a7il0df4ec51a07g.kr/post_file_download.cm?c=YTo1OntzOjEwOiJib2FyZF9jb2RlIjtzOjIyOiJiMjAyMDA0MDZiNTQxNmY2YzYzODVmIjtzOjk6InBvc3RfY29kZSI7czoyMjoicDIwMjUwMzI0MWY0OTJiZDMxNmIyZSI7czo5OiJmaWxlX2NvZGUiO3M6MjI6InAyMDI1MDMyNDExNjFkOGU2YTVmNjUiO3M6MTk6InBvc3RfZG93bmxvYWRfdG9rZW4iO3M6MTM6IjY5YzFjYmE2MTIwNTIiO3M6MTE6Im1lbWJlcl9jb2RlIjtOO30%3D",
+        "status": "2023년 최중증 통합돌봄서비스 사업 시작 및 2025년 가족지원 프로그램 확인. 2026년 현행 주간 개별형 제공기관 여부 추가 확인 필요",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-931-0392",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "candidate-yangcheon-20261115",
@@ -687,11 +759,11 @@
       "phone": "02-2061-2500",
       "manager": "함께돌봄팀 안덕근 팀장",
       "direct": "070-4804-6044",
-      "status": "최중증 통합돌봄서비스 전담 함께돌봄팀 및 담당자 연락처 확인. 2025년 통합돌봄서비스 팀원 채용 이력 확인. 2026년 주간 개별형 제공기관 지정·유형은 추가 확인 필요",
-      "source": "기관 공식 채용공고(2025-01-09) 및 현행 조직도(함께돌봄팀)",
-      "sourceUrl": "https://ycsupport.or.kr/organization",
-      "verified": "2026-11-15",
-      "verificationLevel": "candidate",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-2061-2500. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=310",
+      "verified": "2026-12-30",
+      "verificationLevel": "official_directory",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%96%91%EC%B2%9C%ED%95%B4%EB%88%84%EB%A6%AC%EB%B3%B5%EC%A7%80%EA%B4%80",
       "staffCapacity": "",
       "staffCurrent": "",
@@ -699,7 +771,15 @@
       "teamPhone": "070-4804-6044",
       "teamPhoneSource": "양천해누리복지관 공식 담당자 안내(조직도) - 함께돌봄팀장",
       "teamPhoneSourceUrl": "https://ycsupport.or.kr/organization",
-      "teamPhoneNote": "최중증 발달장애인 통합돌봄서비스 담당 팀원 연락처: 070-4804-6045~6048"
+      "teamPhoneNote": "최중증 발달장애인 통합돌봄서비스 담당 팀원 연락처: 070-4804-6045~6048",
+      "previousEvidence": {
+        "source": "기관 공식 채용공고(2025-01-09) 및 현행 조직도(함께돌봄팀)",
+        "sourceUrl": "https://ycsupport.or.kr/organization",
+        "status": "최중증 통합돌봄서비스 전담 함께돌봄팀 및 담당자 연락처 확인. 2025년 통합돌봄서비스 팀원 채용 이력 확인. 2026년 주간 개별형 제공기관 지정·유형은 추가 확인 필요",
+        "verified": "2026-11-15"
+      },
+      "directoryInquiryPhone": "02-2061-2500",
+      "directoryInquiryCheckedDate": "2026-12-30"
     },
     {
       "id": "seoul-032",
@@ -737,10 +817,10 @@
       "staffCapacity": "",
       "staffCurrent": "",
       "verified": "2026-12-30",
-      "source": "복지관 공식 2025년 긍정행동지원팀 사업설명회 및 2026-10-16 통합돌봄 실천 공유회, 2026-12-10 고용24 운영 근거",
-      "sourceUrl": "https://www.youtube.com/watch?v=sVehvgk688k",
-      "status": "복지관 사업설명회에서 주간 개별 1:1 전환 확인. 2026년 10월 푸르메학교 실천 공유회 및 12월 고용24 공개자료에서 운영 근거 확인. 현행 지정기간·정원·현원·대기인원은 별도 확인 필요.",
-      "verificationLevel": "operating_evidence",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=313",
+      "status": "2026-12-30 공식 검색자료에서 서울 주간 개별형으로 확인. 공개 문의번호 02-440-5700. 실제 지정기간·정원·현원·대기 별도 확인 필요.",
+      "verificationLevel": "official_directory",
       "addressSource": "한국장애인개발원 수행기관 정보",
       "addressSourceUrl": "https://vr.koddi.or.kr/org/find_main_pop_view.jsp?orgCd=123456789000065&seSysType=vr",
       "naverMapUrl": "https://map.naver.com/p/search/%EC%8B%9C%EB%A6%BD%EC%84%9C%EC%9A%B8%EC%9E%A5%EC%95%A0%EC%9D%B8%EC%A2%85%ED%95%A9%EB%B3%B5%EC%A7%80%EA%B4%80",
@@ -754,6 +834,77 @@
       "operatingEvidenceUrls": [
         "https://www.youtube.com/watch?v=dvgrV0nx13o",
         "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K120232612100021"
+      ],
+      "previousEvidence": {
+        "source": "복지관 공식 2025년 긍정행동지원팀 사업설명회 및 2026-10-16 통합돌봄 실천 공유회, 2026-12-10 고용24 운영 근거",
+        "sourceUrl": "https://www.youtube.com/watch?v=sVehvgk688k",
+        "status": "복지관 사업설명회에서 주간 개별 1:1 전환 확인. 2026년 10월 푸르메학교 실천 공유회 및 12월 고용24 공개자료에서 운영 근거 확인. 현행 지정기간·정원·현원·대기인원은 별도 확인 필요.",
+        "verified": "2026-12-30"
+      },
+      "directoryInquiryPhone": "02-440-5700",
+      "directoryInquiryCheckedDate": "2026-12-30"
+    },
+    {
+      "type": "주간 그룹 1:1",
+      "verificationLevel": "official_directory",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "directoryInquiryCheckedDate": "2026-12-30",
+      "userCapacity": "",
+      "userCurrent": "",
+      "userWaiting": "",
+      "staffCapacity": "",
+      "staffCurrent": "",
+      "manager": "",
+      "direct": "",
+      "naverMapUrl": "https://map.naver.com/p/search/%EB%AA%A9%EB%8F%99%EC%A3%BC%EA%B0%84%EB%B0%A9%EA%B3%BC%ED%9B%84%EC%84%BC%ED%84%B0",
+      "id": "seoul-034",
+      "name": "목동주간방과후센터",
+      "district": "양천구",
+      "phone": "02-2655-1131",
+      "directoryInquiryPhone": "02-2655-1132",
+      "address": "서울특별시 양천구 국회대로 283, 1층(본관)",
+      "addressSource": "기관 공식 홈페이지 본관 안내",
+      "addressSourceUrl": "https://day.icenter.or.kr/",
+      "website": "https://day.icenter.or.kr/",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=294",
+      "status": "공식 검색자료에서 서울 주간 그룹형으로 확인. 통합돌봄 공개 문의번호 02-2655-1132, 기관 홈페이지 상담전화 02-2655-1131. 본관 외 실제 서비스 장소 확인 필요.",
+      "teamName": "통합돌봄 공개 문의",
+      "teamPhone": "02-2655-1132",
+      "teamPhoneSource": "중앙센터 지원기관 찾기",
+      "teamPhoneSourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=294",
+      "teamPhoneCheckedDate": "2026-12-30"
+    },
+    {
+      "type": "주간 그룹 1:1",
+      "verificationLevel": "official_directory",
+      "verified": "2026-12-30",
+      "source": "한국장애인개발원 중앙장애아동·발달장애인지원센터 지원기관 찾기",
+      "directoryInquiryCheckedDate": "2026-12-30",
+      "userCapacity": "",
+      "userCurrent": "",
+      "userWaiting": "",
+      "staffCapacity": "",
+      "staffCurrent": "",
+      "manager": "",
+      "direct": "",
+      "naverMapUrl": "https://map.naver.com/p/search/%EC%82%AC%EB%8B%A8%EB%B2%95%EC%9D%B8%20%ED%9D%AC%EB%A7%9D%EB%B2%A8",
+      "id": "seoul-035",
+      "name": "사단법인 희망벨",
+      "district": "광진구",
+      "phone": "02-464-1090",
+      "directoryInquiryPhone": "02-464-1090",
+      "address": "서울특별시 광진구 능동로 258, 천지빌딩 2층·3층",
+      "addressSource": "기관 공식 홈페이지(아가페센터 2층)",
+      "addressSourceUrl": "https://hopebell.kr/",
+      "website": "https://hopebell.kr/",
+      "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=298",
+      "status": "공식 검색자료에서 서울 주간 그룹형 확인. 기관 공식 연혁에서도 주간그룹형 지정 및 아가페센터 설치 확인. 실제 정원·현원·지정기간 별도 확인 필요.",
+      "teamName": "아가페센터",
+      "teamPhone": "",
+      "operatingEvidenceUrls": [
+        "https://hopebell.kr/%EC%97%B0%ED%98%81/",
+        "https://hopebell.kr/%EC%95%84%EA%B0%80%ED%8E%98%EC%84%BC%ED%84%B0/"
       ]
     }
   ],
@@ -778,7 +929,7 @@
     "note": "해당 데이터는 기관별 최중증 통합돌봄 제공 여부 확인용이며, 24시간·주간 개별·주간 그룹 유형별 분류 및 정원·현원·대기·종사자 현황은 별도 공식 자료로 확인해야 함."
   },
   "verificationQueue": {
-    "checkedDate": "2026-11-15",
+    "checkedDate": "2026-12-30",
     "description": "최신 공공데이터포털 기관 제공서비스 데이터셋과 한국장애인개발원 지원기관 찾기를 교차 대조. 서울 주간 개별형은 공식 검색결과에서 확인된 기관과 기관별 추가 확인이 필요한 후보를 구분.",
     "source": "사용자 제공 후보 + 서울시의회 공개자료",
     "sourceUrl": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0068313.pdf?time=20260624200153",
@@ -793,27 +944,6 @@
       "충현복지관"
     ],
     "pendingNames": [
-      {
-        "name": "성민복지관",
-        "type": "주간 개별 1:1",
-        "status": "2023년 최중증 통합돌봄서비스 사업 시작 및 2025년 가족지원 프로그램 확인. 2026년 현행 주간 개별형 제공기관 여부 추가 확인 필요",
-        "sourceUrl": "https://xn--o39a94xuxfdrev3b02a7il0df4ec51a07g.kr/post_file_download.cm?c=YTo1OntzOjEwOiJib2FyZF9jb2RlIjtzOjIyOiJiMjAyMDA0MDZiNTQxNmY2YzYzODVmIjtzOjk6InBvc3RfY29kZSI7czoyMjoicDIwMjUwMzI0MWY0OTJiZDMxNmIyZSI7czo5OiJmaWxlX2NvZGUiO3M6MjI6InAyMDI1MDMyNDExNjFkOGU2YTVmNjUiO3M6MTk6InBvc3RfZG93bmxvYWRfdG9rZW4iO3M6MTM6IjY5YzFjYmE2MTIwNTIiO3M6MTE6Im1lbWJlcl9jb2RlIjtOO30%3D",
-        "note": "기관·공공자료로 운영 이력은 확인했으나 2026년 현행 지정 여부는 추가 확인 필요."
-      },
-      {
-        "name": "성분도복지관",
-        "type": "주간 개별 1:1",
-        "status": "서울 외 기관으로 별도 분류. 2026-07-02 기관 공식 홈페이지에서 주간 개별 1:1 채용공고 확인",
-        "sourceUrl": "https://www.bundoreh.com/archive/1060_2/424",
-        "note": "운영 근거는 확인되나 서울시 기관목록 범위 밖이므로 서울 제공기관으로 등록하지 않음."
-      },
-      {
-        "name": "양천해누리복지관",
-        "type": "주간 개별 1:1",
-        "status": "최중증 통합돌봄 전담 함께돌봄팀과 팀장·담당자 직통번호 확인. 2025년 채용공고 확인. 주간 개별형 2026 지정 여부는 추가 확인 필요",
-        "sourceUrl": "https://ycsupport.or.kr/organization",
-        "note": "기관 조직도에 함께돌봄팀과 팀장 070-4804-6044, 팀원 070-4804-6045~6048이 명시되어 있으나 서비스 유형은 공개 조직도만으로 확정하지 않음."
-      },
       {
         "name": "구립용산장애인복지관",
         "type": "주간 개별 1:1",
@@ -872,7 +1002,48 @@
       "title": "한국장애인개발원 지원기관 찾기(최중증 통합돌봄)",
       "url": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=212",
       "note": "검색결과에서 서울 소재 주간 개별형 4개 기관과 연락처를 확인. 페이지별 검색결과는 동적으로 바뀔 수 있어 18개소 전체 목록으로 단정하지 않음."
-    }
+    },
+    "outOfScope": [
+      {
+        "name": "성분도복지관",
+        "type": "주간 개별 1:1",
+        "region": "경기도 광주시",
+        "sourceUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=313",
+        "note": "공식 검색자료에서 경기도 분류 및 기관 홈페이지 소재지 확인. 서울시 지정 관할 여부는 별도 확인 전 서울 목록에 넣지 않음."
+      }
+    ],
+    "historicalGroupCandidates": [
+      {
+        "name": "헤아림아동발달센터",
+        "type": "주간 그룹 1:1",
+        "sourceUrl": "https://nise.go.kr/onmam/openapi/fileDown.do?fileSn=jZxegJNgRWA7gugAxVmePQ",
+        "status": "2024-07-12 과거 공개목록에 등록. 2026년 현행 운영 재확인 전 앱 목록 미추가."
+      },
+      {
+        "name": "마포서비스재활센터",
+        "type": "주간 그룹 1:1",
+        "sourceUrl": "https://nise.go.kr/onmam/openapi/fileDown.do?fileSn=jZxegJNgRWA7gugAxVmePQ",
+        "status": "2024-07-12 과거 공개목록에 등록. 2026년 현행 운영 재확인 전 앱 목록 미추가."
+      },
+      {
+        "name": "재활상담복지 사회적협동조합(마포지점)",
+        "type": "주간 그룹 1:1",
+        "sourceUrl": "https://nise.go.kr/onmam/openapi/fileDown.do?fileSn=jZxegJNgRWA7gugAxVmePQ",
+        "status": "2024-07-12 과거 공개목록에 등록. 2026년 현행 운영 재확인 전 앱 목록 미추가."
+      },
+      {
+        "name": "함께서기 사회적협동조합",
+        "type": "주간 그룹 1:1",
+        "sourceUrl": "https://nise.go.kr/onmam/openapi/fileDown.do?fileSn=jZxegJNgRWA7gugAxVmePQ",
+        "status": "2024-07-12 과거 공개목록에 등록. 2026년 현행 운영 재확인 전 앱 목록 미추가."
+      },
+      {
+        "name": "(사)아우름강동 장애인부모회",
+        "type": "주간 그룹 1:1",
+        "sourceUrl": "https://nise.go.kr/onmam/openapi/fileDown.do?fileSn=jZxegJNgRWA7gugAxVmePQ",
+        "status": "2024-07-12 과거 공개목록에 등록. 2026년 현행 운영 재확인 전 앱 목록 미추가."
+      }
+    ]
   },
   "monitoring": {
     "checkedDate": "2026-11-15",
@@ -1015,7 +1186,7 @@
     "status": "2026.9.30 기준 제공기관 목록 공지(2026.10.23 게시) 사실은 확인했으나 첨부 원문 기관별 행 데이터는 확보하지 못함. 별도로 한국장애인개발원 지원기관 찾기 검색결과에서 서울 주간 개별형 4개 기관(충현복지관, 실로암시각장애인복지관(설리번학습지원센터), 서울시립남부장애인종합복지관, 시립영등포장애인복지관)을 직접 확인. 검색결과는 변동 가능한 동적 목록이며, 18개소 전체 확정 명단으로 간주하지 않음. 2026-11-15 중앙센터 검색 페이지(페이지 212~219) 재확인 결과, 페이지별 결과는 유형·지역이 혼재되어 있으며 전체 건수는 전국 복지서비스 수치임을 확인. 따라서 일부 검색 페이지에서 확인한 기관만 현행 공식 검색 근거로 유지하고, 전체 서울 지정명단으로 단정하지 않음.",
     "note": "한국장애인개발원 중앙센터 지원기관 찾기에서 확인한 서울 주간 개별형 기관 5개소. 동적 검색결과의 일부 페이지에서 확인된 기관이며, 2026년 전체 지정기관 수·명단을 확정한 것은 아님. 서울센터 공식 안내 페이지에서 24시간 개별 1:1, 주간 개별 1:1, 주간 그룹 1:1의 서비스 유형과 이용 방식도 재확인.",
     "relatedDirectoryUrl": "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=214",
-    "lastComparedDate": "2026-11-15",
+    "lastComparedDate": "2026-12-30",
     "latestDirectFindings": [
       {
         "name": "충현복지관",
@@ -1068,6 +1239,34 @@
       "phone": "02-365-5540",
       "sourceUrl": "https://www.krfund.or.kr/sub/notice.asp?URL=%2Fsub%2Fnotice.asp&idx=1&num=394&page=1&page_code=3",
       "note": "2024년 제공기관 목록과 2026-10-26 재단 자체 공고의 24시간 일대일 KRF센터 주·야간 대체인력 채용으로 운영 근거 확인. 최신 공식 지원기관 검색목록 등재 여부 및 2026 지정기간은 별도 확인 필요."
+    },
+    "dec30PartialReview": {
+      "checkedDate": "2026-12-30",
+      "newGroupProviders": [
+        "목동주간방과후센터",
+        "사단법인 희망벨"
+      ],
+      "individualDirectoryConfirmed": [
+        "성민복지관",
+        "양천해누리복지관",
+        "시립서울장애인종합복지관",
+        "마포장애인종합복지관",
+        "서대문장애인종합복지관",
+        "다운복지관",
+        "성북장애인복지관",
+        "원광장애인종합복지관",
+        "정립회관",
+        "성동장애인종합복지관",
+        "늘푸른나무복지관"
+      ],
+      "sourceUrls": [
+        "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=294",
+        "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=298",
+        "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=309",
+        "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=310",
+        "https://www.broso.or.kr/hp/svc/selectAgencySeach.do?pageIndex=313"
+      ],
+      "limitation": "페이지 번호와 검색 결과는 변동 가능하며 전체 명단 검증이 아님."
     }
   },
   "referenceDatasets": [
@@ -1156,7 +1355,6 @@
   },
   "lastIndividualCorrection": {
     "checkedDate": "2026-12-30",
-    "name": "시립서울장애인종합복지관",
-    "note": "사용자 제보에 따른 누락기관 추가. 전체 자료 기준일은 변경하지 않음."
+    "note": "공식 검색자료 부분 대조. 주간 그룹 2곳 추가, 기존 주간 개별 11곳 공식 목록 근거 갱신. 전체 지정명단은 확보하지 못함."
   }
 }
