@@ -20,6 +20,20 @@
      'nice-staff-supervision','case-4']
   ];
   lessons.push(...[["휴대폰만 찾을 때 무엇을 볼까요?", "휴대폰 핸드폰 스마트폰 유튜브", "기기 안에서 즐기는 활동의 의미를 탐색합니다.", "휴식과 관심사 공유가 모두 가능합니다.", "버스 영상에서 정류장 소리만 다시 재생했습니다.", "사용 시간 외에 새롭게 관찰할 선택은 무엇인가요?", "mobile-inclusion-2023", "kr-internet-2021"], ["활동을 바꿀 때 왜 멈칫할까요?", "전환 이동 타이머 예고", "끝내기와 이동, 다음 활동 시작을 구분합니다.", "종료를 아는 것과 동의하는 것은 다릅니다.", "정리를 마쳤지만 복도 앞에서 멈췄습니다.", "이동 경로와 다음 장소 중 무엇을 비교할까요?", "transition-meta-2026", "transition-visual-2009"], ["같은 질문을 반복하는 이유는 무엇일까요?", "반복발화 같은말 반복질문", "반복 횟수와 대화 시도를 함께 봅니다.", "정보 확인과 관계 맺기 모두 가능한 해석입니다.", "일정을 본 뒤 만날 사람의 사진을 가리켰습니다.", "질문 수가 같아도 대화에서 달라진 점은 무엇인가요?", "repetitive-speech-2003", "speech-turntaking-2013"], ["공간 변화는 어떻게 비교할까요?", "소음 감각 공간", "소리의 종류와 예측 가능성을 구분합니다.", "좋아하는 소리와 피하는 소리가 다를 수 있습니다.", "음악을 듣다가 의자 끄는 소리에 문으로 향했습니다.", "직접 자리를 고를 기회가 있었나요?", "sensory-review-2024", "jp-facility-change-2024"], ["잠을 설친 날 무엇을 기록할까요?", "수면 잠 건강", "가족이 전한 정보와 직접 관찰한 사실을 구분합니다.", "행동만으로 몸 상태를 단정하기 어렵습니다.", "오전에는 자주 앉았지만 오후에는 산책을 골랐습니다.", "수면 외에 시간대와 활동 선호는 어떻게 달랐나요?", "sleep-challenging-review-2025", "health-setting-events-2010"], ["기관 전이를 준비할 때 무엇을 이어갈까요?", "전이 가족 기관변경", "새 환경에서도 유지하고 싶은 일상을 찾습니다.", "가족의 기대와 당사자의 선호를 따로 듣습니다.", "새 공간에서 익숙한 음악을 골라 듣고 주변을 둘러봤습니다.", "다음 방문 때 당사자가 직접 정할 부분은 무엇인가요?", "family-move-2025", "community-qol-review-2019"]]);
+  lessons.push(
+    ['도전행동을 어떻게 관찰할까요?','도전행동 자해 타해 공격 파손 찢기 찢어 소리지 침뱉 위기 PBS 긍정행동지원',
+    '관찰 기록은 눈에 보인 행동과 그 이유에 대한 추측을 구분하는 데서 시작합니다.',
+    '당사자의 표현과 환경의 변화를 함께 봅니다. 안전이 확보된 뒤 상황을 돌아보는 학습입니다.',
+    '활동 순서가 바뀐 날 안내판을 밀었습니다. 다른 날에는 새 순서를 함께 정하고 안내판을 다시 살펴봤습니다.',
+    '두 장면에서 직접 확인한 차이와 아직 확인하지 못한 이유는 무엇인가요?','nice-ng11','kr-pbs-refusal-2022'],
+    ['보조기술로 어떤 참여가 가능해졌나요?','보조기술 AAC 보완대체의사소통 그림카드 의사소통 그림상징',
+    '보조기술은 의사소통이나 일상 참여를 돕는 도구와 관련 서비스를 포함합니다.',
+    '도구를 능숙하게 다루는 것과 원하는 의사를 전달하는 것은 다를 수 있습니다.',
+    '간식 그림은 고르지 않았지만 ‘나중에’ 그림을 직접 가리켰습니다. 직원은 그 선택을 확인하고 기다렸습니다.',
+    '도구 안에 거절이나 변경을 표현할 방법도 있나요?','who-at','pm38369310']
+  );
+  const fields={'전체':null,'참여·선택':[0,1,3],'소통·표현':[5,10],'환경·건강':[6,7],'행동·전환':[9,4],'가족·전이':[8],'팀·슈퍼비전':[2]};
+  const aliases=['거부 안해 하기싫 참여안 참여를안 안하려 참여하지 참여를하지 거절','자기결정 선택 선택권 고르','팀회의 소진 슈퍼비전 직원교육','핸드폰 휴대전화 폰만 영상만','활동을바 전환 이동하기 일정변경','같은질문 똑같은말 말을반복 반복해서 같은말','시끄 소리에 감각','잠을 수면 피곤 통증','기관변경 전이 가족 전이지원 보호자','물건을던 옷을찢 소리를질 침을뱉 때리','말을못 말이없'];
   const labels = ['개념','다른 관점','가상 사례','성찰 질문'];
   const types = {'nice-ng11':'영국 실무지침','nice-staff-supervision':'영국 실무지침','crpd-12':'국제협약','case-4':'연구 초록','meaningful-interaction-2021':'연구 본문'};
   function add(parent,tag,content,cls){
@@ -46,7 +60,7 @@
         return data;
       }).catch(err=>{pending=null;throw err});
   }
-  async function show(root,q=''){
+  async function show(root,q='',category='전체'){
     const box=document.createElement('div');
     root.replaceChildren(box);
     root.hidden=false;
@@ -54,7 +68,7 @@
     try{
       const data=await sources();
       box.replaceChildren();
-      if(!q){
+      if(!q && !fields[category]){
         const list=add(box,'details');add(list,'summary','즐겨찾기 · 최근 열람');
         list.ontoggle=()=>{if(!list.open)return;
           while(list.children.length>1)list.lastChild.remove();
@@ -65,17 +79,22 @@
           add(list,'button','최근 기록 지우기').onclick=()=>{recent=[];save();list.open=false};
         };
       }
-      const matches=lessons.filter(([title,tags,...rest])=>{
-        const words=[title,tags,...rest.slice(4).flatMap(id=>[data[id].title,...data[id].keywords])].join(' ');
-        return !q || norm(words).includes(norm(q)) ||
-          tags.split(' ').some(w=>w.length>=2 && norm(q).includes(norm(w))) ||
-          q.split(/\s+/).some(w=>w.length>=2 && !['어떻게','무엇을','할까요','때문에'].includes(w) && norm(words).includes(norm(w)));
-      });
+      const keyQ=norm(q).replace(/[?.!？]/g,'');
+      const matches=lessons.map((lesson,i)=>{
+        const terms=(lesson[1]+' '+aliases[i]).toLowerCase().split(' ');
+        const score=terms.reduce((n,w)=>n+(w.length>=2&&keyQ.includes(w)?w.length:0),0)
+          +(keyQ.length>=2&&norm(lesson[0]).includes(keyQ)?5:0);
+        return {lesson,score,i};
+      }).filter(x=>fields[category]?fields[category].includes(x.i):!q||x.score)
+        .sort((a,b)=>b.score-a.score).map(x=>x.lesson);
+      const linked=new Set(matches.flatMap(l=>l.slice(6)));
+      const selectedGroups=new Set([...linked].map(id=>data[id].group));
+      if(q&&matches.length)add(box,'b','질문과 관련된 학습 내용입니다.');
       add(box,'strong','학습 주제 '+matches.length+'건');
       
       for(const [title,,...rest] of matches){
         const card=add(box,'details','','lesson');
-        add(card,'summary',title);
+        add(card,'summary',title);if(q&&root===$('topics')&&title===matches[0][0])card.open=true;
         labels.forEach((label,i)=>{add(card,'b',label);add(card,'p',rest[i])});
         const refs=add(card,'details');add(refs,'summary','근거와 한계 보기');for(const id of rest.slice(4)){
           const x=data[id], ref=add(refs,'aside');
@@ -93,9 +112,10 @@
         card.ontoggle=()=>{if(card.open){recent=[title,...recent.filter(t=>t!==title)].slice(0,5);save()}};
       }
       const groups=new Map();
-      for(const x of Object.values(data)){
+      for(const [id,x] of Object.entries(data)){
+        if(fields[category]&&!selectedGroups.has(x.group))continue;
         const key=norm(q);
-        if(key&&!norm([x.title,x.group,x.kind,...x.keywords,x.tags].join(' ')).includes(key)&&
+        if(key&&!linked.has(id)&&!norm([x.title,x.group,x.kind,...x.keywords,x.tags].join(' ')).includes(key)&&
           ![...x.tags.split(' '),...x.keywords].some(w=>w.length>=2&&key.includes(norm(w))))continue;
         if(!groups.has(x.group))groups.set(x.group,[]);
         groups.get(x.group).push(x);
@@ -120,10 +140,28 @@
     } catch {
       box.replaceChildren();
       add(box,'p','학습자료를 불러오지 못했습니다. 기존 검색은 계속 이용할 수 있습니다.');
-      add(box,'button','다시 시도').onclick=()=>show(root,q);
+      add(box,'button','다시 시도').onclick=()=>show(root,q,category);
     }
   }
-  $('compass').ontoggle=()=>{if($('compass').open)show($('topics'))};
+  function study(q='',category='전체'){
+    for(const btn of $('categories').children)btn.setAttribute('aria-pressed',String(!q&&btn.textContent===category));
+    show($('topics'),q,category);
+  }
+  for(const name of Object.keys(fields)){
+    const btn=add($('categories'),'button',name);
+    btn.onclick=()=>{$('ask').value='';study('',name)};
+  }
+  $('question').onsubmit=e=>{e.preventDefault();$('ask').blur();study($('ask').value.trim())};
+  $('ask').oninput=()=>{if(!$('ask').value)study()};
+  function route(){
+    const active=location.hash==='#study';
+    document.querySelector('main').classList.toggle('studying',active);
+    $('study').hidden=!active;
+    $('ask').value='';
+    if(active){study();$('studyTitle').focus();window.scrollTo(0,0)}
+    else if(location.hash==='#home')$('compass').focus();
+  }
+  window.addEventListener('hashchange',route);route();
   $('unifiedSearch').addEventListener('submit',()=>{
     const q=$('query').value.trim();
     if(q)show($('studyResults'),q);
