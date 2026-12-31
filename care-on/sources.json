@@ -1,0 +1,84 @@
+{
+  "case-4": {
+    "title": "McGill 외 (2018) 기관 전체 긍정적 행동지원",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29752027/",
+    "limitations": "지원주거 연구로 주간개별지원에 직접 일반화 불가.",
+    "verificationScope": "공식 출판사 또는 PubMed 초록 확인; 전문 미검토",
+    "keywords": [
+      "기관차원",
+      "조직차원",
+      "조직문화",
+      "관리자코칭",
+      "지원환경",
+      "PBS",
+      "긍정적행동지원"
+    ]
+  },
+  "nice-ng11": {
+    "title": "NICE NG11 도전행동 예방 및 지원",
+    "url": "https://www.nice.org.uk/guidance/ng11/resources/challenging-behaviour-and-learning-disabilities-prevention-and-interventions-for-people-with-learning-disabilities-whose-behaviour-challenges-pdf-1837266392005#page=19",
+    "limitations": "영국 서비스 체계 기반 지침이며 국내 제도 및 개인별 상황에 맞춘 적용 필요. 개별 성공 사례나 효과 크기를 입증하는 자료는 아님.",
+    "verificationScope": "NICE 공식 지침 PDF의 해당 권고 본문 대조. 개별 지원의 효과 검증과 구분.",
+    "keywords": [
+      "기능평가",
+      "도전행동",
+      "긍정적행동지원",
+      "PBS",
+      "자해",
+      "타해",
+      "공격",
+      "거부",
+      "통증",
+      "수면",
+      "감각",
+      "의사소통",
+      "전환",
+      "행동지원계획"
+    ]
+  },
+  "nice-staff-supervision": {
+    "title": "NICE NG11 종사자 교육·정서지원·슈퍼비전",
+    "url": "https://www.nice.org.uk/guidance/ng11/resources/challenging-behaviour-and-learning-disabilities-prevention-and-interventions-for-people-with-learning-disabilities-whose-behaviour-challenges-pdf-1837266392005#page=9",
+    "limitations": "영국 지침이며 국내 제도에 맞춰 적용. 효과 크기를 제시하는 연구는 아님.",
+    "verificationScope": "NICE 공식 지침 PDF의 해당 권고 본문 대조. 개별 지원의 효과 검증과 구분.",
+    "keywords": [
+      "슈퍼비전",
+      "수퍼비전",
+      "소진",
+      "스트레스",
+      "정서지원",
+      "직원교육",
+      "종사자교육",
+      "팀원교육",
+      "업무부담"
+    ]
+  },
+  "meaningful-interaction-2021": {
+    "title": "이용인과 종사자의 의미 있는 상호작용 요인 (2021)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7894474/",
+    "limitations": "경계선~최중증 지적장애 등 다양한 대상과 환경을 포함하며 특정 관계 형성 방법의 인과효과를 입증하지 않는다. 이용인의 반응과 선택을 존중하고 접촉을 강요하지 않는다.",
+    "verificationScope": "PubMed 공식 검색 초록 및 Wiley·PMC 공식 본문 검색 발췌 대조; 전문 및 PDF 저장 미완료",
+    "keywords": [
+      "신뢰",
+      "관계",
+      "상호작용",
+      "의사소통",
+      "종사자",
+      "팀",
+      "거부"
+    ]
+  },
+  "crpd-12": {
+    "title": "유엔 장애인권리협약 제12조",
+    "url": "https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities/article-12-equal-recognition-before-the-law.html",
+    "limitations": "법적 능력 행사에 관한 조항으로 신체적 개입의 허용 근거로 해석하지 않는다.",
+    "verificationScope": "공식 기관 공개 해당 조문 확인; 전체 법령 및 해석례 미검토",
+    "keywords": [
+      "자기결정",
+      "선택권",
+      "인권",
+      "의사결정",
+      "권리침해"
+    ]
+  }
+}

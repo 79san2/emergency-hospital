@@ -1,5 +1,5 @@
-const CACHE='care-on-shell-v1';
-const assets=['./','./index.html','./manifest.json','./icon.svg'];
+const CACHE='care-on-shell-v2';
+const assets=['./','./index.html','./manifest.json','./icon.svg','./learning.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(assets);await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('care-on-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{
