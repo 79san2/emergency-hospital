@@ -25,4 +25,9 @@ for name,tags,p,ids in groups:
   kind='국내 법령' if i in (19,20) else '국제협약' if i in (15,16) else '영국 지침' if i in (5,6,7,17) else '연구·사례'
   out[x['id']]=dict({k:x[k] for k in ('title','url','keywords','design','verificationScope','limitations')},group=name,tags=tags,page=p,kind=kind)
 assert len(out)==80
+extra=json.loads(pathlib.Path("reviewed.json").read_text())
+assert not out.keys() & extra.keys()
+assert all(x["url"].startswith("https://") for x in extra.values())
+out.update(extra)
+assert len({x["url"] for x in out.values()})==len(out)
 pathlib.Path('sources.json').write_text(json.dumps(out,ensure_ascii=False,indent=1))
