@@ -1,5 +1,4 @@
-# 돌봄나침반 통합 테스트 2026-12-31
-care-on/index.html에 진입점과 독립 검색 결과 추가. learning.js에서 키워드 검색과 주제 탐색 제공. service-worker.js는 v2로 갱신.
-sources.json은 79san2/care-compass-pro knowledge/evidence.json의 records 84건 중 verified A/B 자료 5건에서 title, url, limitations, verificationScope, keywords만 추출한 테스트용 파일. 갱신 시 기존 ID별 원본과 검증 상태를 재검토해 다시 추출하며 직접 편집하지 않음. 자동 동기화 없음.
-로컬 Chromium 모바일 360px에서 세 주제 펼침과 출처 링크 6곳, 가로 넘침 없음 확인. 활동 거부 질문, 선택, 팀회의 각 1건. 강서 검색 병원 4건, 제공기관 2건, 사업안내 포함 결과 화면 7개 HTTP 200. sources.json 요청 차단 시에도 기존 결과 유지. v1 캐시 생성 후 v2 교체 확인.
-외부 원문 접속과 실기기 설치 검증은 남아 있음. 운영 배포 및 수집 자동화 변경 없음.
+# 통합돌봄 ON 학습 통합 · 2026-12-31
+index.html과 learning.js에서 질문 9개, 주제별 근거 13개 분류, 국내 사업안내 쪽별 이동, 기기별 즐겨찾기 및 최근 5건을 제공한다. 검색어는 학습 기록에 보관하지 않는다.
+기준 원본은 79san2/care-compass-pro의 knowledge/evidence.json이다. care-on에서 python build.py 원본파일경로 로 공개 필드만 재생성한다. 원본이 바뀌면 순서와 검증 범위부터 재검토한다. 84건 중 verified A 8건과 B 72건을 포함하고 D 4건은 제외했다. 원문 재배포 없이 출처와 확인 범위 및 한계만 제공한다. 일부 외부 사이트는 열람 제한이 있다.
+360px Chromium에서 80개 항목, 휴대폰 질문, 강서 검색, 195쪽 이동, 483쪽 색인 및 service-worker.js v3 캐시를 확인했다. 실제 기기 설치 및 외부 원문 전체 접속은 미확인이다. 자료 수집 일정과 자문 코드는 변경하지 않았다.

@@ -19,6 +19,7 @@
      '팀이 함께 지킬 원칙과 당사자의 반응에 따라 바꿀 부분은 각각 무엇인가요?',
      'nice-staff-supervision','case-4']
   ];
+  lessons.push(...[["휴대폰만 찾을 때 무엇을 볼까요?", "휴대폰 핸드폰 스마트폰 유튜브", "기기 안에서 즐기는 활동의 의미를 탐색합니다.", "휴식과 관심사 공유가 모두 가능합니다.", "버스 영상에서 정류장 소리만 다시 재생했습니다.", "사용 시간 외에 새롭게 관찰할 선택은 무엇인가요?", "mobile-inclusion-2023", "kr-internet-2021"], ["활동을 바꿀 때 왜 멈칫할까요?", "전환 이동 타이머 예고", "끝내기와 이동, 다음 활동 시작을 구분합니다.", "종료를 아는 것과 동의하는 것은 다릅니다.", "정리를 마쳤지만 복도 앞에서 멈췄습니다.", "이동 경로와 다음 장소 중 무엇을 비교할까요?", "transition-meta-2026", "transition-visual-2009"], ["같은 질문을 반복하는 이유는 무엇일까요?", "반복발화 같은말 반복질문", "반복 횟수와 대화 시도를 함께 봅니다.", "정보 확인과 관계 맺기 모두 가능한 해석입니다.", "일정을 본 뒤 만날 사람의 사진을 가리켰습니다.", "질문 수가 같아도 대화에서 달라진 점은 무엇인가요?", "repetitive-speech-2003", "speech-turntaking-2013"], ["공간 변화는 어떻게 비교할까요?", "소음 감각 공간", "소리의 종류와 예측 가능성을 구분합니다.", "좋아하는 소리와 피하는 소리가 다를 수 있습니다.", "음악을 듣다가 의자 끄는 소리에 문으로 향했습니다.", "직접 자리를 고를 기회가 있었나요?", "sensory-review-2024", "jp-facility-change-2024"], ["잠을 설친 날 무엇을 기록할까요?", "수면 잠 건강", "가족이 전한 정보와 직접 관찰한 사실을 구분합니다.", "행동만으로 몸 상태를 단정하기 어렵습니다.", "오전에는 자주 앉았지만 오후에는 산책을 골랐습니다.", "수면 외에 시간대와 활동 선호는 어떻게 달랐나요?", "sleep-challenging-review-2025", "health-setting-events-2010"], ["기관 전이를 준비할 때 무엇을 이어갈까요?", "전이 가족 기관변경", "새 환경에서도 유지하고 싶은 일상을 찾습니다.", "가족의 기대와 당사자의 선호를 따로 듣습니다.", "새 공간에서 익숙한 음악을 골라 듣고 주변을 둘러봤습니다.", "다음 방문 때 당사자가 직접 정할 부분은 무엇인가요?", "family-move-2025", "community-qol-review-2019"]]);
   const labels = ['개념','다른 관점','가상 사례','성찰 질문'];
   const types = {'nice-ng11':'영국 실무지침','nice-staff-supervision':'영국 실무지침','crpd-12':'국제협약','case-4':'연구 초록','meaningful-interaction-2021':'연구 본문'};
   function add(parent,tag,content,cls){
@@ -28,6 +29,10 @@
     parent.append(el);
     return el;
   }
+  function guide(el,p){add(el,'a','2026 사업안내 · '+p+'쪽').href='../guide-reader/?page='+p+'#viewer'}
+  let saved=[],recent=[];
+  try{[saved,recent]=JSON.parse(localStorage.getItem('compass-lists')||'[[],[]]').map(a=>a.filter(t=>lessons.some(l=>l[0]===t)))}catch{}
+  function save(){try{localStorage.setItem('compass-lists',JSON.stringify([saved,recent]))}catch{}}
   let pending;
   function sources(){
     return pending ||= fetch('./sources.json',{signal:AbortSignal.timeout(6000)})
@@ -49,6 +54,17 @@
     try{
       const data=await sources();
       box.replaceChildren();
+      if(!q){
+        const list=add(box,'details');add(list,'summary','즐겨찾기 · 최근 열람');
+        list.ontoggle=()=>{if(!list.open)return;
+          while(list.children.length>1)list.lastChild.remove();
+          for(const [name,arr] of [['즐겨찾기',saved],['최근 열람',recent]]){
+            add(list,'p',name+' '+arr.length+'건');
+            for(const t of arr)add(list,'button',t).onclick=()=>{const d=[...box.querySelectorAll('.lesson')].find(d=>d.firstChild.textContent===t);if(d){d.open=true;d.scrollIntoView()}};
+          }
+          add(list,'button','최근 기록 지우기').onclick=()=>{recent=[];save();list.open=false};
+        };
+      }
       const matches=lessons.filter(([title,tags,...rest])=>{
         const words=[title,tags,...rest.slice(4).flatMap(id=>[data[id].title,...data[id].keywords])].join(' ');
         return !q || norm(words).includes(norm(q)) ||
@@ -56,20 +72,50 @@
           q.split(/\s+/).some(w=>w.length>=2 && !['어떻게','무엇을','할까요','때문에'].includes(w) && norm(words).includes(norm(w)));
       });
       add(box,'strong','학습 주제 '+matches.length+'건');
-      if(!matches.length)add(box,'p','관련 주제가 없습니다. ‘거부’, ‘선택’, ‘팀회의’로 검색해 보세요.');
+      
       for(const [title,,...rest] of matches){
         const card=add(box,'details','','lesson');
         add(card,'summary',title);
         labels.forEach((label,i)=>{add(card,'b',label);add(card,'p',rest[i])});
-        for(const id of rest.slice(4)){
-          const x=data[id], ref=add(card,'aside');
-          add(ref,'b',types[id]);
+        const refs=add(card,'details');add(refs,'summary','근거와 한계 보기');for(const id of rest.slice(4)){
+          const x=data[id], ref=add(refs,'aside');
+          add(ref,'b',x.kind);
           const a=add(ref,'a',x.title+' ↗');
           a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';
           add(ref,'p','확인 범위 · '+x.verificationScope);
           add(ref,'p','한계 · '+x.limitations);
         }
-        add(card,'a','국내 행정지침 · 사업안내 보기').href='../guide-reader/';
+        guide(card,data[rest[4]].page);
+        const mark=add(card,'button','☆ 즐겨찾기'); mark.dataset.lesson=title;
+        function paint(){mark.textContent=saved.includes(title)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}
+        paint();
+        mark.onclick=()=>{saved=saved.includes(title)?saved.filter(t=>t!==title):[title,...saved];paint();save();document.querySelectorAll('[data-lesson]').forEach(b=>{if(b.dataset.lesson===title)b.textContent=mark.textContent})};
+        card.ontoggle=()=>{if(card.open){recent=[title,...recent.filter(t=>t!==title)].slice(0,5);save()}};
+      }
+      const groups=new Map();
+      for(const x of Object.values(data)){
+        const key=norm(q);
+        if(key&&!norm([x.title,x.group,x.kind,...x.keywords,x.tags].join(' ')).includes(key)&&
+          ![...x.tags.split(' '),...x.keywords].some(w=>w.length>=2&&key.includes(norm(w))))continue;
+        if(!groups.has(x.group))groups.set(x.group,[]);
+        groups.get(x.group).push(x);
+      }
+      const count=[...groups.values()].flat().length;
+      const lib=add(box,'details','','lesson');
+      add(lib,'summary','주제별 근거 자료 · '+count+'건');
+      if(!matches.length&&!count)add(box,'p','일치하는 자료가 없습니다. 짧은 핵심어로 검색해 보세요.');
+      if(q&&count&&!matches.length)lib.open=true;
+      add(lib,'p','원본의 확인 범위를 표시합니다. 일부 링크는 초록만 제공하거나 접속이 제한될 수 있습니다.');
+      for(const [name,items] of groups){
+        const g=add(lib,'details');add(g,'summary',name+' · '+items.length);
+        guide(g,items[0].page);
+        for(const x of items){
+          const d=add(g,'details');add(d,'summary',x.title);
+          add(d,'b',x.kind+' · '+x.design);
+          add(d,'p','확인 범위 · '+x.verificationScope);
+          add(d,'p','한계 · '+x.limitations);
+          if(/^https:/.test(x.url)){const a=add(d,'a','출처 열기 ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer'}
+        }
       }
     } catch {
       box.replaceChildren();
