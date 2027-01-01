@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-04T21:06:41.864466+00:00",
+  "lastRun": "2027-01-01T00:38:33.069193+00:00",
   "attempted": 14,
   "added": 0,
   "unconfirmed": 14,
@@ -66,7 +66,7 @@
     {
       "name": "성애병원",
       "registered": "02-840-7115",
-      "source": "https://www.sungae.co.kr/guide/phone.do",
+      "source": "https://www.sungae.co.kr/deptclinic/centerIntro.do?deptID=SC1621",
       "status": "unconfirmed"
     },
     {
