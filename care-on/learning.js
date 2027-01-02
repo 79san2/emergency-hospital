@@ -21,7 +21,7 @@
   ];
   lessons.push(...[["휴대폰만 찾을 때 무엇을 볼까요?", "휴대폰 핸드폰 스마트폰 유튜브", "기기 안에서 즐기는 활동의 의미를 탐색합니다.", "휴식과 관심사 공유가 모두 가능합니다.", "버스 영상에서 정류장 소리만 다시 재생했습니다.", "사용 시간 외에 새롭게 관찰할 선택은 무엇인가요?", "mobile-inclusion-2023", "kr-internet-2021"], ["활동을 바꿀 때 왜 멈칫할까요?", "전환 이동 타이머 예고", "끝내기와 이동, 다음 활동 시작을 구분합니다.", "종료를 아는 것과 동의하는 것은 다릅니다.", "정리를 마쳤지만 복도 앞에서 멈췄습니다.", "이동 경로와 다음 장소 중 무엇을 비교할까요?", "transition-meta-2026", "transition-visual-2009"], ["같은 질문을 반복하는 이유는 무엇일까요?", "반복발화 같은말 반복질문", "반복 횟수와 대화 시도를 함께 봅니다.", "정보 확인과 관계 맺기 모두 가능한 해석입니다.", "일정을 본 뒤 만날 사람의 사진을 가리켰습니다.", "질문 수가 같아도 대화에서 달라진 점은 무엇인가요?", "repetitive-speech-2003", "speech-turntaking-2013"], ["공간 변화는 어떻게 비교할까요?", "소음 감각 공간", "소리의 종류와 예측 가능성을 구분합니다.", "좋아하는 소리와 피하는 소리가 다를 수 있습니다.", "음악을 듣다가 의자 끄는 소리에 문으로 향했습니다.", "직접 자리를 고를 기회가 있었나요?", "sensory-review-2024", "jp-facility-change-2024"], ["잠을 설친 날 무엇을 기록할까요?", "수면 잠 건강", "가족이 전한 정보와 직접 관찰한 사실을 구분합니다.", "행동만으로 몸 상태를 단정하기 어렵습니다.", "오전에는 자주 앉았지만 오후에는 산책을 골랐습니다.", "수면 외에 시간대와 활동 선호는 어떻게 달랐나요?", "sleep-challenging-review-2025", "health-setting-events-2010"], ["기관 전이를 준비할 때 무엇을 이어갈까요?", "전이 가족 기관변경", "새 환경에서도 유지하고 싶은 일상을 찾습니다.", "가족의 기대와 당사자의 선호를 따로 듣습니다.", "새 공간에서 익숙한 음악을 골라 듣고 주변을 둘러봤습니다.", "다음 방문 때 당사자가 직접 정할 부분은 무엇인가요?", "family-move-2025", "community-qol-review-2019"]]);
   lessons.push(
-    ['도전행동을 어떻게 관찰할까요?','도전행동 자해 타해 공격 파손 찢기 찢어 소리지 침뱉 위기 PBS 긍정행동지원',
+    ['도전행동을 어떻게 관찰할까요?','도전행동 위기 PBS 긍정행동지원',
     '관찰 기록은 눈에 보인 행동과 그 이유에 대한 추측을 구분하는 데서 시작합니다.',
     '당사자의 표현과 환경의 변화를 함께 봅니다. 안전이 확보된 뒤 상황을 돌아보는 학습입니다.',
     '활동 순서가 바뀐 날 안내판을 밀었습니다. 다른 날에는 새 순서를 함께 정하고 안내판을 다시 살펴봤습니다.',
@@ -169,6 +169,140 @@
   ]
 ];
   for(const [i,id,title,terms] of deep)aliases[i]+=' '+terms+' '+id.toLowerCase();
+  const specific=[
+ [
+  "옷 찢기",
+  "(?:옷|의류|의복|소매|셔츠|바지|상의|티셔츠|속옷|옷깃|옷자락|점퍼|양말).{0,10}(?:찢|찟|뜯|파손|훼손|파괴)",
+  [
+   "kr-pbs-clothing-2018",
+   "jp-clothing-gunma",
+   "clothing-clinical-2021"
+  ],
+  "옷을 찢는 이유는 어떻게 구분할까요?",
+  "옷을 갈아입고 싶은지, 특정 부위가 불편한지, 그때 하던 활동을 멈추고 싶은지 구분합니다. 옷을 잡아당긴 때와 실제로 천이 찢어진 때도 나눠 봅니다.",
+  "국내 성인 1인 연구에서는 기능평가 뒤 환경 조정과 대체 표현 학습 등을 함께 적용해 옷 찢기가 줄었습니다. 일본 실천 기록에서는 갈아입을 옷을 미리 준비하고 일과도 바꿨습니다. 여러 변화가 겹쳐 한 방법의 효과로 볼 수 없습니다.",
+  "먼저 노출을 줄이고 사적인 공간과 여벌 옷을 제안합니다. 같은 부위를 자주 만지면 소재나 봉제선이 다른 옷을 고를 수 있게 합니다. 활동 직전에 반복되면 ‘갈아입기’와 ‘잠깐 쉬기’를 구분해 제시하고 선택을 실제로 반영합니다.",
+  "비슷한 시간대에 어떤 옷과 활동을 골랐는지, 옷을 찢지 않고도 불편을 알릴 수 있었는지 함께 봅니다.",
+  "외출 준비 중 소매를 당겨 천이 찢어졌습니다. 다른 날에는 겉옷을 바꾼 뒤에도 문 앞에서 멈췄습니다.",
+  "소재가 유일한 원인이라면 두 번째 장면을 설명할 수 있을까요?",
+  "옷의 불편과 외출 의사는 별개일 수 있습니다. ‘소매를 당김 → 겉옷 교체 → 문 앞에서 멈춤’처럼 적고 외출을 미루는 선택도 확인합니다. 확인을 위해 불편한 옷을 다시 입히지 않습니다."
+ ],
+ [
+  "침 뱉기",
+  "침.{0,5}(?:뱉|뱃|밷|뱉어|뿜)",
+  [
+   "jp-spitting-2020",
+   "spitting-failed-2007"
+  ],
+  "침을 뱉는 상황마다 이유가 같을까요?",
+  "대기, 이동, 식사 전후를 나눠 보고 몸 상태와 주변의 반응을 함께 살핍니다.",
+  "상호작용을 늘린 뒤 개선된 사례와 관심을 원한다는 초기 가설로는 개선되지 않은 사례가 모두 있습니다.",
+  "위생과 사생활을 보호하고, 기다림이 길어질 때는 순서를 보여 주거나 쉬고 싶다는 표현을 받을 기회를 마련합니다.",
+  "같은 대기 기회에서 발생 비율과 스스로 휴식을 요청한 횟수를 함께 봅니다.",
+  "식사 전 줄을 설 때만 침을 뱉었고 바로 입장한 날은 없었습니다.",
+  "관심을 끌려는 행동이라고 적을 수 있을까요?",
+  "대기 시간과 주변 인원도 다릅니다. 관찰한 차이를 먼저 적고 관심이 원인이라는 단정은 보류합니다."
+ ],
+ [
+  "큰 소리",
+  "소리.{0,3}(?:지르|질러|질렀|지름|쳐|치기)|고함|괴성|비명",
+  [
+   "jp-loud-2012"
+  ],
+  "큰 소리가 날 때 무엇을 함께 볼까요?",
+  "목소리 크기만으로 분노나 거절을 판단하기 어렵습니다.",
+  "일본의 단일 사례는 여러 지원을 병행했습니다. 모든 큰 소리를 같은 감정으로 해석할 수 없습니다.",
+  "다가가는지 물러나는지 살피고 ‘같이 보기’와 ‘조용한 곳으로 가기’처럼 다른 선택을 보여 줍니다.",
+  "소리의 크기보다 의사가 전달됐는지와 선택 뒤의 반응을 봅니다.",
+  "음악이 시작될 때는 가까이 갔고 방송이 나올 때는 귀를 가렸습니다.",
+  "두 장면을 한 항목으로 합치면 무엇이 빠질까요?",
+  "같은 소리에도 방향과 몸짓은 달랐습니다. 기쁨과 불편 모두 가설로 남겨 둡니다."
+ ],
+ [
+  "물건 파손",
+  "파손|유리.{0,4}깨|물건.{0,4}(?:던|부수|깨)|기물",
+  [
+   "jp-glass-community"
+  ],
+  "물건이 깨진 뒤 어떤 맥락을 돌아볼까요?",
+  "안전을 확보한 뒤 직전의 공간 변화와 주변 사람의 거리, 요청을 살핍니다.",
+  "지역생활 현장 기록에서는 지원자의 거리와 관계 방식 변화가 함께 보고됐습니다. 통제된 비교는 아닙니다.",
+  "위험이 해소된 뒤 편한 공간과 원하는 거리를 확인합니다. 가까워지는 것이 늘 도움이 된다고 가정하지 않습니다.",
+  "파손 여부와 함께 거리 조절 요청이 받아들여졌는지 봅니다.",
+  "직원이 여럿 모일 때 물건을 밀었고 조용해진 뒤 문을 가리켰습니다.",
+  "혼자 있고 싶었다고 확정할 수 있나요?",
+  "밖으로 가고 싶었을 수도 있습니다. 문을 가리킨 사실과 의미에 대한 해석을 나눕니다."
+ ],
+ [
+  "자해",
+  "자해|머리.{0,4}(?:박|때|치기)",
+  [
+   "kr-pbs-selfinjury-2024"
+  ],
+  "자해 상황을 돌아볼 때 놓치기 쉬운 것은 무엇인가요?",
+  "안전 확보 뒤 몸의 불편과 거절·도움 요청이 전달됐는지 함께 살핍니다.",
+  "국내 단일 사례에서 환경에 따른 차이와 의사표현의 변화가 보고됐습니다. 다른 사람의 원인을 설명하지는 않습니다.",
+  "평온한 때 익숙한 방식으로 ‘그만’과 ‘도움’을 표현할 기회를 제공하고, 거절이 전달되면 멈출 수 있는지 팀에서 확인합니다.",
+  "위험과 손상 정도, 불편 표현이 반영된 기회를 함께 검토합니다.",
+  "과제 전 손을 내저었는데 진행이 이어졌습니다. 이후 자신을 때렸습니다.",
+  "무엇을 먼저 돌아볼까요?",
+  "손을 내저은 시점과 직원의 반응을 봅니다. 거절이었는지 확인하되 신체 불편 등 다른 가능성도 배제하지 않습니다."
+ ],
+ [
+  "타해",
+  "타해|공격|때리|때려|꼬집|사람을밀",
+  [
+   "kr-pbs-aggression-2021",
+   "aggression-realist-review-2023"
+  ],
+  "다른 사람을 때린 장면에서 무엇을 배울까요?",
+  "주변의 안전을 확보한 뒤 접촉 직전의 거리와 요구, 당사자의 신호를 나누어 살핍니다.",
+  "국내 소규모 연구는 환경 조정과 대체행동 지원을 함께 다뤘습니다. 개별 전략의 효과는 분리하기 어렵습니다.",
+  "평온할 때 ‘거리 두기’나 ‘잠시 멈춤’을 알릴 쉬운 신호를 함께 정하고 직원이 어떻게 응답할지 맞춥니다.",
+  "접촉의 빈도와 강도, 신호에 응답한 기회를 함께 봅니다.",
+  "복도에서 다른 사람이 다가오자 손을 뻗어 상대를 쳤습니다.",
+  "상대를 싫어한다고 결론 내릴 수 있을까요?",
+  "복도 폭과 접근 속도, 물러날 공간의 차이도 있습니다. 의도를 단정하지 않습니다."
+ ],
+ [
+  "비식품 섭취",
+  "이식행동|이식증|삼킴|삼켜|삼키|삼켰|삼킨|교구.{0,4}(?:먹|입|섭취)|비식품",
+  [
+   "pica-series-2025",
+   "pica-participation-2022"
+  ],
+  "물건을 입에 대는 행동과 삼킴을 어떻게 구분할까요?",
+  "입에 댐, 입 안에 넣음, 삼킴 의심을 나눠 기록합니다. 삼킴이 의심되면 학습보다 즉각적인 안전·의료 대응이 우선입니다.",
+  "여러 사례의 연구에서도 발생 감소가 위험 소멸을 뜻하지는 않습니다.",
+  "위기 이후에는 재료의 손상 가능성과 활동 공간을 점검하고 안전하게 참여할 다른 재료를 함께 고릅니다.",
+  "위험물 접근 기회와 안전한 대체 활동 참여를 함께 확인합니다.",
+  "작은 부품을 입에 가까이 가져가는 모습이 보였습니다.",
+  "삼켰다고 기록해도 될까요?",
+  "직접 본 범위와 확인하지 못한 부분을 나눕니다. 확인이 어렵다고 위험이 없다고 판단하지 않습니다."
+ ],
+ [
+  "자리 이탈",
+  "이탈|배회|뛰쳐|도망|자리.{0,3}벗어",
+  [
+   "elopement-review-2017"
+  ],
+  "자리를 벗어나는 방향에서 무엇을 알 수 있을까요?",
+  "피하려는 상황과 가고 싶은 장소를 모두 살핍니다.",
+  "문헌고찰에서는 선호하는 대상에 접근하거나 상호작용하려는 경우도 보고했습니다.",
+  "안전한 상황에서 목적지와 쉴 곳을 고를 수 있게 하고, 이동하고 싶다는 신호에 응답합니다.",
+  "이동 의사를 안전하게 전달하고 원하는 곳에 갈 수 있었는지 봅니다.",
+  "매장 입구에서 벤치 쪽으로 걸어갔습니다.",
+  "매장을 거부한 것일까요?",
+  "벤치에서 쉬고 싶었을 수도 있습니다. 이동 방향과 그 뒤 선택을 확인합니다."
+ ]
+];
+  const start=lessons.length;
+  specific.forEach(([name,pattern,ids,title,core,evidence,action,measure,example,question,answer],n)=>{
+    fields['행동·전환'].push(start+n);
+    aliases.push(name);
+    lessons.push([title,name,core,evidence,example,question,...ids]);
+  });
+  const practice=[["kr-pbs-refusal-2022", "국내 성인 2명 연구는 기능평가와 팀 협력을 병행했습니다. 한 가지 지원의 효과로 볼 수 없습니다.", "활동을 거절하면 일단 멈추고, 쉬기와 다른 활동, 나중에 다시 고르기를 제안합니다.", "참여 시간과 함께 거절이 존중된 횟수, 다시 스스로 시작한 기회를 봅니다."], ["crpd-12", "장애인권리협약 제12조는 의사와 선호를 존중하는 지원의 근거입니다. 특정 그림 도구의 효과를 입증하지는 않습니다.", "선택지를 이해하기 쉬운 형태로 보여 주고 ‘둘 다 싫어요’도 표현할 수 있게 기다립니다.", "고른 내용이 실제로 반영됐는지, 마음을 바꿀 수 있었는지 봅니다."], ["kr-pbs-consult-2022", "사회복지사 면담 연구는 팀 구성과 계획 실행 경험을 다뤘습니다. 면담만으로 효과를 확정하기 어렵습니다.", "회의에서 관찰한 장면 하나와 각자의 해석을 나눕니다. 합의한 지원 한 가지와 다시 확인할 시점을 정합니다.", "실제로 제공한 지원과 제공하기 어려웠던 이유를 함께 점검합니다."], ["mobile-inclusion-2023", "성인 면담에서 기기는 여가와 교류 등 다양한 의미를 가졌습니다. 적정 이용 시간을 제시하는 연구는 아닙니다.", "좋아하는 장면을 함께 볼지 먼저 묻고, 관련된 다른 활동을 제안합니다. 거절하면 혼자 볼 시간을 존중합니다.", "기기 사용 시간과 별도로 관심사를 공유하거나 새 선택을 한 기회를 봅니다."], ["transition-meta-2026", "전환 연구 종합에서 예측 가능성과 선호 변화가 검토됐지만 모든 사람에게 같은 방법의 효과가 확인되지는 않았습니다.", "종료·이동·시작을 나눠 보고 어려운 단계에서 다음 장소나 순서를 고를 기회를 줍니다.", "어느 단계에서 멈췄고 다시 시작할 때 어떤 도움을 골랐는지 봅니다."], ["repetitive-speech-2003", "반복발화가 상호작용과 관련된 단일 사례가 있습니다. 다른 사람도 같은 이유라고 단정하기 어렵습니다.", "일정을 다시 확인하고 싶은지, 소재를 이어서 이야기하고 싶은지 구분합니다. 답을 함께 보거나 대화를 이어갈 기회를 줍니다.", "반복 횟수 외에 새롭게 표현한 내용과 대화 차례를 봅니다."], ["sensory-review-2024", "감각지원 문헌고찰에서 참여와 스트레스 변화가 보고됐지만 평가 방법이 서로 달랐습니다.", "자리나 소리 크기를 선택하도록 제안하고, 당사자가 원하면 바꿀 수 있게 합니다.", "스스로 고른 자리, 불편 신호와 참여 변화를 함께 봅니다."], ["sleep-challenging-review-2025", "수면 부족과 행동 변화의 연관성을 보고한 연구들이 있지만 개인의 원인을 진단할 수 없습니다.", "가족이 전한 정보와 직접 관찰한 사실을 구분하고 활동 강도나 휴식 여부를 선택하게 합니다.", "컨디션과 활동 종류가 비슷한 날의 참여와 불편 신호를 비교합니다."], ["family-move-2025", "주거 전이 면담에서는 당사자와 가족이 다르게 경험하는 부분이 있었습니다. 주간기관 변경에는 간접 근거입니다.", "당사자와 가족의 의견을 따로 듣고 새 장소에서 이어갈 일상을 고릅니다. 동의한 정보만 전달합니다.", "방문 전후의 선택 변화와 기존에 원했던 활동의 지속 여부를 봅니다."], ["nice-ng11", "영국 NICE NG11은 행동의 전후 맥락과 기능 가설에 따른 지원계획을 연결합니다. 국내 행정 기준과 구분합니다.", "편안했던 장면도 기록해 비교하고 거절이나 도움 요청을 더 쉽게 전달할 방법을 함께 찾습니다.", "관찰 기회 대비 발생, 의사표현과 삶의 질 변화를 함께 봅니다."], ["pimd-staff-communication-2024", "의사소통 관련 문헌고찰은 직원의 반응성도 검토했습니다. 대상과 평가 방식이 다양합니다.", "그림·몸짓 등 익숙한 방법을 사용하고 상대방이 이해한 뜻을 다시 확인합니다.", "표현 기회와 상대방이 실제 반영한 기회를 구분합니다."]];
   const labels = ['개념','다른 관점','가상 사례','성찰 질문'];
   const types = {'nice-ng11':'영국 실무지침','nice-staff-supervision':'영국 실무지침','crpd-12':'국제협약','case-4':'연구 초록','meaningful-interaction-2021':'연구 본문'};
   function add(parent,tag,content,cls){
@@ -215,22 +349,48 @@
         };
       }
       const keyQ=norm(q).replace(/[?.!？]/g,'');
+      const direct=specific.map((x,n)=>new RegExp(x[1]).test(keyQ)||keyQ===norm(x[3])?start+n:-1).filter(i=>i>=0);
+      const unsupported=/종이.{0,4}찢|책.{0,3}찢|머리카락|손톱|약물|약복용|투약|진단|용량|치료제/.test(keyQ);
       const matches=lessons.map((lesson,i)=>{
         const terms=(lesson[1]+' '+aliases[i]).toLowerCase().split(' ');
         const score=(norm(lesson[0])===keyQ?100:0)+(deep.some(x=>x[0]===i&&x[3].split(' ').some(w=>keyQ.includes(w)))?20:0)+terms.reduce((n,w)=>n+(w.length>=2&&keyQ.includes(w)?w.length:0),0)
           +(keyQ.length>=2&&norm(lesson[0]).includes(keyQ)?5:0);
         return {lesson,score,i};
-      }).filter(x=>fields[category]?fields[category].includes(x.i):!q||x.score)
+      }).filter(x=>fields[category]?fields[category].includes(x.i):!q|| (direct.length?direct.includes(x.i):!unsupported&&x.i<start&&x.score))
         .sort((a,b)=>b.score-a.score).map(x=>x.lesson);
       const linked=new Set(matches.flatMap(l=>l.slice(6)));
       const selectedGroups=new Set([...linked].map(id=>data[id].group));
-      if(q&&matches.length)add(box,'b','질문과 관련된 학습 내용입니다.');
+      if(q&&!matches.length)add(box,'p','이 질문에 직접 답할 학습 내용이 아직 없습니다. 아래 자료가 있다면 제목과 확인 범위를 먼저 살펴보세요.');
+      if(q&&direct.length)add(box,'b',direct.map(i=>specific[i-start][0]).join(' · ')+' 관련 학습');
+      if(direct.some(i=>i>=start+3))add(box,'p','현재 다치거나 급박한 위험이 있다면 학습을 멈추고 기관의 응급 절차와 119 도움을 우선하세요.');
       add(box,'strong','학습 주제 '+matches.length+'건');
       
       for(const [title,,...rest] of matches){
         const card=add(box,'details','','lesson');
         add(card,'summary',title);if(q&&root===$('topics')&&title===matches[0][0])card.open=true;
-        labels.forEach((label,i)=>{add(card,'b',label);add(card,'p',rest[i])});
+        const idx=lessons.findIndex(l=>l[0]===title), item=specific[idx-start];
+        const [ref,why,how,check]=item?[item[2][0],...item.slice(5,8)]:practice[idx];
+        const ids=[...new Set([ref,...rest.slice(4)])];
+        const section=(label,body)=>{add(card,'b',label);add(card,'p',body)};
+        section('핵심 답변',rest[0]);
+        section('근거와 해석',why);
+        const evidence=add(card,'details');
+        add(evidence,'summary','근거 확인 · '+data[ref].kind);
+        for(const id of (item?ids:[ref])){
+          const x=data[id];const a=add(evidence,'a',x.title+' ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';
+          add(evidence,'p',x.verificationScope+' · '+x.limitations);
+        }
+        const applied=add(card,'aside');
+        add(applied,'b','현장에서 검토할 지원 예시');add(applied,'p',how);
+        add(applied,'b','지원 후 확인할 변화');add(applied,'p',check);
+        if(item){
+          section('가상 사례',rest[2]);section('생각해 보기',rest[3]);
+          const reply=add(card,'details');add(reply,'summary','사례 해설 보기');add(reply,'p',item[10]);
+          guide(card,ref.includes('pica')?189:186); 
+        }else{
+          const base=add(card,'details');add(base,'summary','다른 관점과 가상 사례');
+          labels.slice(1).forEach((label,i)=>{add(base,'b',label);add(base,'p',rest[i+1])});
+        }
         const more=deep.find(x=>lessons[x[0]][0]===title);
         if(more){
           const [,code,heading,terms,concept,example,prompt,answer,source,url]=more;
@@ -243,7 +403,7 @@
           const link=add(cite,'a','출처 열기 ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';
           if(q&&card.open)panel.open=true;
         }
-        const refs=add(card,'details');add(refs,'summary','근거와 한계 보기');for(const id of rest.slice(4)){
+        if(!item){const refs=add(card,'details');add(refs,'summary','근거와 한계 보기');for(const id of rest.slice(4)){
           const x=data[id], ref=add(refs,'aside');
           add(ref,'b',x.kind);
           const a=add(ref,'a',x.title+' ↗');
@@ -251,7 +411,7 @@
           add(ref,'p','확인 범위 · '+x.verificationScope);
           add(ref,'p','한계 · '+x.limitations);
         }
-        guide(card,data[rest[4]].page);
+        guide(card,data[rest[4]].page);}
         const mark=add(card,'button','☆ 즐겨찾기'); mark.dataset.lesson=title;
         function paint(){mark.textContent=saved.includes(title)?'★ 즐겨찾기 해제':'☆ 즐겨찾기'}
         paint();
@@ -260,6 +420,7 @@
       }
       const groups=new Map();
       for(const [id,x] of Object.entries(data)){
+        if(direct.length&&!linked.has(id))continue;
         if(fields[category]&&!selectedGroups.has(x.group))continue;
         const key=norm(q);
         if(key&&!linked.has(id)&&!norm([x.title,x.group,x.kind,...x.keywords,x.tags].join(' ')).includes(key)&&
@@ -270,7 +431,7 @@
       const count=[...groups.values()].flat().length;
       const lib=add(box,'details','','lesson');
       add(lib,'summary','주제별 근거 자료 · '+count+'건');
-      if(!matches.length&&!count)add(box,'p','일치하는 자료가 없습니다. 짧은 핵심어로 검색해 보세요.');
+      if(!matches.length&&!count)lib.hidden=true;
       if(q&&count&&!matches.length)lib.open=true;
       add(lib,'p','원본의 확인 범위를 표시합니다. 일부 링크는 초록만 제공하거나 접속이 제한될 수 있습니다.');
       for(const [name,items] of groups){
