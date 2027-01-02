@@ -329,7 +329,72 @@
         return data;
       }).catch(err=>{pending=null;throw err});
   }
-  async function show(root,q='',category='전체'){
+
+  // Keep question text in the current page only. Each context links to a reviewed record.
+  const contexts=[
+    ['옷 갈아입기',/갈아입|갈아줄|옷입|옷을입|옷갈|탈의|옷을갈|탈착|갈아신/,'jp-clothing-gunma','입고 있던 옷을 벗기 전과 새 옷을 입을 때 중 언제 달라졌나요?','갈아입을 시점과 원하는 옷을 따로 고르게 해 보세요. 다른 사람이 보지 않는 장소와 기다릴 시간을 먼저 확보합니다.','옷을 바꾸고 싶다는 표현이 전달됐는지, 교체 후 불편이 이어졌는지'],
+    ['외출 준비',/외출|나들이|나가기|나가려|밖에나|밖으로|산책|현관|등원|출발/,'transition-meta-2026','준비를 시작할 때와 실제로 문을 나설 때 중 어떤 순간에 변화가 보이나요?','갈 곳을 먼저 보여 주고 지금 출발하기, 쉬었다 가기, 가지 않기를 구분해 제안하세요. 준비를 마친 것과 외출 의사는 별도로 확인합니다.','출발을 미룰 수 있었는지, 선택한 뒤 어떤 반응이 이어졌는지'],
+    ['소재·감각',/까끌|거칠|라벨|상표|봉제|재질|소재|촉감|따갑|조이|목둘레|옷감/,'sensory-review-2024','같은 부위를 반복해 만졌나요? 편안하게 입었던 옷과 무엇이 달랐나요?','이미 편하게 입었던 옷도 선택지에 넣습니다. 불편을 확인하려고 같은 옷을 다시 입히지 않습니다.','직접 고른 소재와 불편 신호의 변화'],
+    ['대기',/기다|대기|줄서|줄을서|차례를/,'nice-ng11','기다리는 길이와 끝을 알 수 있었는지를 나눠 생각해 보세요.','다음 순서를 이해하기 쉬운 방식으로 보여 주고 기다릴 장소와 잠깐 벗어날 방법을 함께 정합니다.','진행 순서를 예측하고 휴식을 요청할 기회가 있었는지'],
+    ['장소·소리',/시끄|소음|복도|사람이많|사람많|붐비|북적|방송|울리면/,'sensory-review-2024','소리의 종류와 주변 사람 수, 자리를 옮길 수 있었는지가 어떻게 달랐나요?','조용한 위치와 원래 위치를 선택할 기회를 줍니다. 이동 뒤 활동에 다시 참여할지 따로 묻습니다.','자리를 스스로 선택하고 다시 바꿀 수 있었는지'],
+    ['일과 전환',/끝나|끝낼|끝내|종료|전환|정리할|마칠|마무리|이동할|다음활동|일정이바/,'transition-meta-2026','하던 일을 끝내는 시점과 다음 활동을 안내한 시점 중 어디에서 변화가 시작됐나요?','끝내는 방식과 다음 활동을 별도로 고르게 합니다. 예고를 했다는 사실만으로 준비가 됐다고 판단하지 않습니다.','어느 단계에서 쉬거나 다음 활동을 고를 수 있었는지'],
+    ['수면·피로',/잠을|못잔|수면|피곤|밤새|잠이|잠못|잠을설/,'sleep-challenging-review-2025','전해 들은 수면 정보와 직접 본 피로 신호를 나누면 무엇이 남나요?','오늘 할 일의 분량과 휴식을 선택하도록 제안합니다. 평소와 다른 건강 변화는 기관 건강관리 절차로 공유합니다.','휴식 전후의 표현과 자발적 참여 변화'],
+    ['가정과 기관',/집에서|가정에서|집에선|복지관|센터에서|기관에서|집과|부모님|보호자와/,'kr-pbs-family-2021','장소별로 활동 기회와 기다리는 시간, 익숙한 표현을 이해하는 사람이 어떻게 다른가요?','당사자의 동의와 필요한 범위 안에서 한 장면씩 비교합니다. 같은 신호에 어떻게 응답하는지부터 맞춰 봅니다.','각 환경에서 요청이 전달되고 반영된 기회'],
+    ['원하는 활동 중단',/폰을|폰만|유튜브|게임|영상|휴대폰|핸드폰|스마트폰/,'mobile-inclusion-2023','혼자 즐길 시간이 필요했는지, 공유할 소재가 있었는지 살펴봅니다.','먼저 계속할 의사를 확인합니다. 함께 보기나 다른 소재를 제안하더라도 거절을 받아들입니다.','기기 사용 시간 외에 스스로 고른 활동과 공유한 순간'],
+    ['의사표현',/말을못|말이없|비언어|표현을못|말로|요청|의사소통|그림카드/,'pimd-staff-communication-2024','말 이외에 먼저 보인 몸짓이나 시선이 있었나요?','익숙한 신호로 ‘그만’과 ‘도와주세요’를 구별할 기회를 주고 상대가 어떻게 이해했는지 확인합니다.','신호를 보낸 뒤 상대가 실제로 응답한 기회']
+  ];
+  const goals=[
+    ['이유와 가설',/왜|이유|원인|기능|가설/],
+    ['지원 방법',/지원|대처|대응|도와|어떻게|방법|예방|줄이/],
+    ['기록과 평가',/기록|일지|측정|평가|효과|지표|관찰표/],
+    ['팀 논의',/사례회의|팀회의|슈퍼비전|팀원|직원마다/]
+  ];
+  function teach(box,lesson,data,key,chosen,goal,refresh){
+    const i=lessons.indexOf(lesson), item=specific[i-start];
+    const name=item?.[0]||['활동 거부','선택과 의사결정','팀 협력','휴대폰 사용','활동 전환','반복 발화','감각 환경','컨디션','기관 전이','행동 관찰','보완대체의사소통'][i];
+    const [id,why,action,measure]=item?[item[2][0],...item.slice(5,8)]:practice[i];
+    const selected=chosen===undefined?contexts.filter(x=>x[1].test(key)&&(i===start||!['소재·감각','옷 갈아입기'].includes(x[0]))).slice(0,2):contexts.filter(x=>x[0]===chosen);
+    const mode=goal||[goals[2],goals[3],goals[0],goals[1]].find(x=>x[1].test(key))?.[0]||'지원 방법';
+    const area=add(box,'section','','coach');
+    add(area,'b','질문에서 찾은 주제');
+    add(area,'h2',[name,...selected.map(x=>x[0])].join(' · '));
+    const line=(t,v)=>{add(area,'b',t);add(area,'p',v)};
+    const contrast=selected.length ? lesson[2]+' '+selected.map(x=>x[3]).join(' ') : lesson[2];
+    const support=selected.length ? action+' '+selected.map(x=>x[4]).join(' ') : action;
+    const outcome=selected.map(x=>x[5]).join(' / ')||measure;
+    const answers={
+      '이유와 가설':contrast+' 불편을 유발해 시험하지 말고, 비슷한 상황에서 다른 반응이 나왔던 때도 비교합니다.',
+      '지원 방법':support,
+      '기록과 평가':'기록할 항목은 다음과 같습니다. '+outcome+'\n기존 일지에 직전 상황 → 관찰한 표현 → 제공한 선택 → 이후 변화 순으로 적습니다. 비교할 때는 전체 기회 수도 함께 봅니다.',
+      '팀 논의':'팀원마다 직접 본 사실 한 가지와 다르게 해석한 부분 한 가지를 구분해 나눕니다. '+contrast+' 다음 회의에서 확인할 항목을 정합니다. '+outcome
+    };
+    line(mode,answers[mode]);
+    if(selected.length&&mode!=='이유와 가설'&&mode!=='팀 논의')line('확인할 질문',contrast);
+    if(mode!=='지원 방법')line('지원 예시',support);
+    if(selected.length&&mode!=='기록과 평가'&&mode!=='팀 논의')line('다음에 관찰할 점',outcome);
+    if(item&&i===start&&mode==='기록과 평가')line('가상 기록 예시','겉옷을 제시하자 소매를 당겼다. 다른 옷과 쉬기 그림을 보여 주자 쉬기를 골랐다. 이후 자리에 앉았다. 천이 찢어지지는 않았다.');
+    line('주제에 관한 근거',why);
+    const refs=add(area,'details');add(refs,'summary','근거와 적용 한계 확인');
+    const ids=new Set([id,...selected.map(x=>x[2])]);
+    for(const k of ids){
+      const x=data[k];if(!x)continue;
+      add(refs,'b',k===id?'주제 근거':'상황을 이해하기 위한 참고자료');
+      const a=add(refs,'a',x.title+' ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';
+      add(refs,'p',x.verificationScope+' · '+x.limitations);
+    }
+    add(area,'small','지원 예시는 교육용입니다. 이 상황의 원인이나 효과가 입증됐다는 의미는 아닙니다.');
+    add(area,'b','같은 질문으로 더 배우기');
+    for(const [t] of goals){
+      const b=add(area,'button',t);b.setAttribute('aria-pressed',String(t===mode));b.onclick=()=>refresh(chosen,t);
+    }
+    const more=add(area,'details');add(more,'summary','상황을 선택해 다시 보기');
+    for(const [t] of contexts){
+      if(i!==start&&['소재·감각','옷 갈아입기'].includes(t))continue;
+      add(more,'button',t).onclick=()=>refresh(t,mode);
+    }
+    add(more,'button','질문 기준으로 돌아가기').onclick=()=>refresh(undefined,undefined);
+  }
+  async function show(root,q='',category='전체',chosen,goal){
     const box=document.createElement('div');
     root.replaceChildren(box);
     root.hidden=false;
@@ -350,24 +415,36 @@
       }
       const keyQ=norm(q).replace(/[?.!？]/g,'');
       const direct=specific.map((x,n)=>new RegExp(x[1]).test(keyQ)||keyQ===norm(x[3])?start+n:-1).filter(i=>i>=0);
-      const unsupported=/종이.{0,4}찢|책.{0,3}찢|머리카락|손톱|약물|약복용|투약|진단|용량|치료제/.test(keyQ);
+      const unsupported=/치료법|약물|수면제|항정신|처방|복약|약을|약을먹|약처방|복용량|응급처치|약추천|종이.{0,4}찢|책.{0,3}찢|머리카락|손톱|약물|약복용|투약|진단|용량|치료제/.test(keyQ);
       const matches=lessons.map((lesson,i)=>{
         const terms=(lesson[1]+' '+aliases[i]).toLowerCase().split(' ');
-        const score=(norm(lesson[0])===keyQ?100:0)+(deep.some(x=>x[0]===i&&x[3].split(' ').some(w=>keyQ.includes(w)))?20:0)+terms.reduce((n,w)=>n+(w.length>=2&&keyQ.includes(w)?w.length:0),0)
+        const score=(i===3&&/폰만|유튜브만|핸드폰|스마트폰/.test(keyQ)?28:0)+(i===5&&/같은말|같은질문|반복발화/.test(keyQ)?35:0)+(norm(lesson[0])===keyQ?100:0)+(deep.some(x=>x[0]===i&&x[3].split(' ').some(w=>keyQ.includes(w)))?20:0)+terms.reduce((n,w)=>n+(w.length>=2&&keyQ.includes(w)?w.length:0),0)
           +(keyQ.length>=2&&norm(lesson[0]).includes(keyQ)?5:0);
         return {lesson,score,i};
-      }).filter(x=>fields[category]?fields[category].includes(x.i):!q|| (direct.length?direct.includes(x.i):!unsupported&&x.i<start&&x.score))
+      }).filter(x=>fields[category]?fields[category].includes(x.i):!q|| (unsupported?false:direct.length?direct.includes(x.i):x.i<start&&x.score))
         .sort((a,b)=>b.score-a.score).map(x=>x.lesson);
       const linked=new Set(matches.flatMap(l=>l.slice(6)));
       const selectedGroups=new Set([...linked].map(id=>data[id].group));
-      if(q&&!matches.length)add(box,'p','이 질문에 직접 답할 학습 내용이 아직 없습니다. 아래 자료가 있다면 제목과 확인 범위를 먼저 살펴보세요.');
-      if(q&&direct.length)add(box,'b',direct.map(i=>specific[i-start][0]).join(' · ')+' 관련 학습');
+      if(q&&unsupported&&/약|처방|진단|응급|치료/.test(keyQ))add(box,'p','이 도구는 약물·진단·응급처치에 대한 개별 판단을 제공하지 않습니다.');
+      if(q&&!matches.length){
+        add(box,'p','이 질문에 직접 답할 학습 내용이 아직 없습니다. 아래 자료가 있다면 제목과 확인 범위를 먼저 살펴보세요.');
+        if(root===$('topics')&&!unsupported){
+          add(box,'b','관련된 주제를 직접 고르세요');
+          for(const l of lessons)add(box,'button',l[0]).onclick=()=>{$('ask').value=l[0];study(l[0])};
+        }
+      }
+      
       if(direct.some(i=>i>=start+3))add(box,'p','현재 다치거나 급박한 위험이 있다면 학습을 멈추고 기관의 응급 절차와 119 도움을 우선하세요.');
+      if(q&&root===$('topics')&&matches.length){
+        teach(box,matches[0],data,keyQ,chosen,goal,(c,g)=>{
+          show(root,q,category,c,g);root.scrollIntoView({block:'start'});
+        });
+      }
       add(box,'strong','학습 주제 '+matches.length+'건');
       
       for(const [title,,...rest] of matches){
         const card=add(box,'details','','lesson');
-        add(card,'summary',title);if(q&&root===$('topics')&&title===matches[0][0])card.open=true;
+        add(card,'summary',title);if(q&&root===$('topics')&&title===matches[0][0]&&!direct.length)card.open=true;
         const idx=lessons.findIndex(l=>l[0]===title), item=specific[idx-start];
         const [ref,why,how,check]=item?[item[2][0],...item.slice(5,8)]:practice[idx];
         const ids=[...new Set([ref,...rest.slice(4)])];
@@ -431,7 +508,7 @@
       const count=[...groups.values()].flat().length;
       const lib=add(box,'details','','lesson');
       add(lib,'summary','주제별 근거 자료 · '+count+'건');
-      if(!matches.length&&!count)lib.hidden=true;
+      if(!matches.length&&!count||unsupported)lib.hidden=true;
       if(q&&count&&!matches.length)lib.open=true;
       add(lib,'p','원본의 확인 범위를 표시합니다. 일부 링크는 초록만 제공하거나 접속이 제한될 수 있습니다.');
       for(const [name,items] of groups){
@@ -460,6 +537,7 @@
     btn.onclick=()=>{$('ask').value='';study('',name)};
   }
   $('question').onsubmit=e=>{e.preventDefault();$('ask').blur();study($('ask').value.trim())};
+  $('ask').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('question').requestSubmit()}};
   $('ask').oninput=()=>{if(!$('ask').value)study()};
   function route(){
     const active=location.hash==='#study';
